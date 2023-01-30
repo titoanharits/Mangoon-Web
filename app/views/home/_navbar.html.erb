@@ -1,0 +1,47 @@
+<nav class="navbar navbar-expand-md navbar-dark sticky-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" href="<%= root_path %>">
+      <%= image_tag "abm1.png", class: "logo" %>
+    </a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item mx-4">
+          <%= link_to "Home", root_path, {class: "nav-link"} %>
+        </li>
+        <li class="nav-item mx-4">
+          <%= link_to "Service", "#{root_path}#service", {class: "nav-link"} %>
+        </li>
+        <li class="nav-item mx-4">
+          <%= link_to "About", "#{root_path}#about", {class: "nav-link"} %>
+        </li>
+        <li class="nav-item mx-4">
+          <%= link_to "FAQ", "#{root_path}#faq", {class: "nav-link"} %>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<style>
+  .logo {
+    width: 40px;
+  }
+
+  .navbar .navbar-nav .nav-link:hover {
+    color: #d9dddb;
+  }
+
+  .navbar .navbar-nav .nav-link {
+    color: #fffffe;
+    font-weight: bold;
+  }
+
+  .navbar {
+    background-color: #1d488a;
+    height: 70px;
+  }
+</style>

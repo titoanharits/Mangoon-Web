@@ -1,0 +1,79 @@
+<%= form_with model: canopy_and_fence do |form| %>
+<div class="row">
+  <div class="col-md-6">
+    <div class="card shadow mb-4">
+      <div class="card-header py-3">
+        <span class="text-primary font-weight-bold d-flex align-items-center ">Step 1 : Detail Produk</span>
+      </div>
+      <div class="card-body">
+
+        <% if canopy_and_fence.errors.any? %>
+          <div class="alert alert-danger" role="alert">
+            <ul style="margin-bottom: 0px !important;">
+              <% canopy_and_fence.errors.each do |message| %>
+                <li><%= message.full_message %></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+
+        <div class="form-group">
+          <%= form.label :name %>
+          <%= form.text_field :name, class: "form-control"%>
+        </div>
+        <div class="form-group">
+          <%= form.label :canopy_and_fence_category_id %>
+          <%= form.select :canopy_and_fence_category_id, options_from_collection_for_select(@canopy_and_fence_categories, 'id', 'name', :selected=> form.object.canopy_and_fence_category_id), {:include_blank => '-- Pilih Kategori Produk --'}, {id: :category_id, class: 'form-control', required: true} %>
+        </div>
+        <div class="form-group">
+          <%= form.label :description %>
+          <%= form.text_area :description, class: "form-control"%>
+        </div>
+        <div class="form-group">
+          <%= form.label :whatsapp_messages %>
+          <%= form.text_field :whatsapp_messages, class: "form-control"%>
+        </div>
+        <div class="form-group">
+          <%= form.label :price %>
+          <%= form.number_field :price, class: "form-control"%>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow mb-4">
+      <div class="card-header py-3">
+        <span class="text-primary font-weight-bold d-flex align-items-center ">Step 2 : Gambar Produk</span>
+      </div>
+      <div class="card-body">
+        <div class="form-group">
+          <%= form.label "Upload Gambar Produk" %>
+          <div class="custom-file">
+            <%= form.label "Upload disini", class: "custom-file-label" %>
+            <%= form.file_field :images, multiple: true, class: "custom-file-input"%>
+          </div> 
+          <p class="text-secondary small text-right"> type file .jpg/.png, size maksimal 2MB</p>
+        </div>
+      </div>
+      <div class="card-footer">
+        <%= link_to canopy_and_fences_path, class: "btn btn-danger" do %>
+          <i class="fa fa-times"></i> <span>Batal</span>
+        <% end %>
+        <%= button_tag type: :submit, class: "btn btn-success float-right" do %>
+          <i class="fa fa-save"></i> <span>Simpan</span>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+</div>
+<% end %>
+
+<script type="text/javascript">
+  // Add the following code if you want the name of the file appear on select
+  $(".custom-file-input").on("change", function() {
+    let fileName = $(this).val().split("\\").pop();
+    $(this).siblings(".custom-file-label").addClass("selected").html(fileName);
+  });
+
+  
+</script>

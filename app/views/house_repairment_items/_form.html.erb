@@ -1,0 +1,17 @@
+<%= form_with(model: house_repairments_item) do |form| %>
+  <% if house_repairments_item.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(house_repairments_item.errors.count, "error") %> prohibited this house_repairments_item from being saved:</h2>
+
+      <ul>
+        <% house_repairments_item.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="actions">
+    <%= form.submit %>
+  </div>
+<% end %>

@@ -1,0 +1,87 @@
+# service_solution
+
+  # desain arsitektur
+  architecture_designs: :table
+    name: :string
+    description: :string
+    price: :bigInt
+    unit: :string
+    image: :attachment
+    whatsapp_messages: :text
+
+  architecture_design_categories: :table
+    name: :string
+
+  architecture_design_items: :table
+    architecture_designs_id: :foreign_key
+    architecture_design_category_id: :foreign_key
+    name: :string
+
+  #interior & landscape
+  interior_and_landscapes: :table
+    name: :string
+    description: :string
+    price: :bigInt
+    product_images: :attachment
+    rab_image: :attachment
+
+  #renovasi rumah
+  house_repairments: :table
+    name: :string
+    description: :string
+    price: :bigInt
+    unit: :string
+    image: :attachment
+    whatsapp_messages: :text
+
+  house_repairment_categories: :table
+    name: :string
+
+  house_repairments_items: :table
+    house_repairments_id: :foreign_key
+    house_repairment_categories_id: :foreign_key
+    name: :string
+    description: :string
+
+  #bangun rumah
+  house_developments: :table
+    name: :string
+    description: :string
+    price: :bigInt
+    unit: :string
+    image: :attachment
+    whatsapp_messages: :text
+
+  house_development_categories: :table
+    name: :string
+
+  house_developments_items: :table
+    house_developments_id: :foreign_key
+    house_development_categories_id: :foreign_key
+    name: :string
+    description: :string
+
+  #pagar & kanopi
+  fence_and_canopy: :table
+    name: :string
+    description: :string
+    item_category_id: :foreign_key
+    price: :bigInt
+    image: :attachment
+    whatsapp_messages: :text
+
+  item_category: :table
+    name: :string
+
+  #faq
+  faq: :table
+    question: :string
+    answer: :text
+
+  #documentation
+    name: :string
+    image: :attachment
+
+  #display
+    name: :string
+    image: :attachment

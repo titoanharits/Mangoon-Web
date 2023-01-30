@@ -1,0 +1,28 @@
+<%= form_with model: house_development_category do |form| %>
+  <div class="card-body">
+
+    <% if house_development_category.errors.any? %>
+      <div class="alert alert-danger" role="alert">
+        <ul style="margin-bottom: 0px !important;">
+          <% house_development_category.errors.each do |message| %>
+            <li><%= message.full_message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="form-group">
+      <%= form.label :name %>
+      <%= form.text_field :name, class: "form-control"%>
+    </div>
+  </div>
+  <div class="card-footer">
+    <%= link_to house_development_categories_path, class: "btn btn-danger" do %>
+      <i class="fa fa-times"></i> <span>Batal</span>
+    <% end %>
+    <%= button_tag type: :submit, class: "btn btn-success float-right" do %>
+      <i class="fa fa-save"></i> <span>Simpan</span>
+    <% end %>
+  </div>
+
+<% end %>

@@ -1,0 +1,35 @@
+<div class="container mt-5 mb-5">
+  <h1>Pembuatan Pagar & Kanopi</h1>
+
+  <section>
+    <div class="row">
+      <div class="col-12 col-lg-6 my-2">
+        <%#= image_tag "product.png", {class: "img img-fluid w-100"} %>
+        <%= image_tag(
+          @fence_and_canopy.images.first&.representation(resize_to_limit: [1000, 1000]) || "no_photo.png", 
+          {class: "img w-100 mx-auto d-block"}
+        ) %>
+      </div>
+      <div class="col-12 col-lg-6 my-2">
+        <h3 class="font-weight-bold"><%= @fence_and_canopy.name %></h3>
+        <p><%= @fence_and_canopy.description %></p>
+        <h5>
+          <%= number_to_currency(@fence_and_canopy.price, locale: :id, unit: "Rp ", precision: 0, delimiter: ".") %>/m²
+        </h5>
+        <%= link_to(whatsapp_path(phone: "85336404078", message: "#{@fence_and_canopy.try(:whatsapp_messages)}"), target: "_blank") do %>
+          <button class="btn btn-lg btn-success my-3">
+            <i class="fab fa-whatsapp"></i>
+            Chat lewat WhatsApp
+          </button>
+        <% end %>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  img {
+    height: 350px;
+    object-fit: cover;
+  }
+</style>

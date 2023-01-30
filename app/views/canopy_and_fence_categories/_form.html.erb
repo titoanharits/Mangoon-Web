@@ -1,0 +1,17 @@
+<%= form_with(model: canopy_and_fence_category) do |form| %>
+  <% if canopy_and_fence_category.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(canopy_and_fence_category.errors.count, "error") %> prohibited this canopy_and_fence_category from being saved:</h2>
+
+      <ul>
+        <% canopy_and_fence_category.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="actions">
+    <%= form.submit %>
+  </div>
+<% end %>

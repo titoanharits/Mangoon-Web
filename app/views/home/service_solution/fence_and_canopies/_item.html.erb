@@ -1,0 +1,25 @@
+<div class="col-12 col-lg-3 py-3">
+  <div class="cursor-pointer rounded shadow-sm" onclick="onItemClick(<%= item.id %>)">
+    <%= image_tag(
+      item.images.first&.representation(resize_to_limit: [500, 500]) || "no_photo.png", 
+      {class: "img w-100 mx-auto d-block rounded-top"}
+    ) %>
+    <div class="p-3">
+      <h4 class=""><%= item.name %></h4>
+      <p><%= number_to_currency(item.price, locale: :id, unit: "Rp ", precision: 0, delimiter: ".") %>/m²</p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .img {
+    height: 180px;
+    object-fit: cover;
+  }
+</style>
+
+<script>
+  function onItemClick(id) {
+    window.location.href = `<%= fence_and_canopy_service_solution_path(id: "") %>${id}`
+  }
+</script>

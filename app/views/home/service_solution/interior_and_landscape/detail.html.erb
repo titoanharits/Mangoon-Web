@@ -1,0 +1,58 @@
+<div class="container mt-5 mb-5">
+  <h1>Interior & Landscape</h1>
+
+  <section>
+    <div class="row">
+      <div class="col-12 col-lg-6 my-2">
+        <%= image_tag(
+          @interior_and_landscape.images.first&.representation(resize_to_limit: [500, 500]) || "no_photo.png", 
+          {class: "img img-fluid w-100 img-primary"}
+        ) %>
+        <div class="row">
+          <% @interior_and_landscape.images.each do |image| %>
+            <div class="col-3 p-2">
+              <div class="cursor-pointer" data-toggle="modal" data-target="#product-image-<%= image.id %>" >
+                <%= image_tag image.representation(resize_to_limit: [300, 300]), {class: "img img-fluid mx-auto img-secondary"} %>
+              </div>
+            </div>
+            <%= render "home/service_solution/interior_and_landscape/image_modal", image: image, modal_id: "product-image-#{image.id}" %>
+          <% end %>
+        </div>
+      </div>
+      
+      <div class="col-12 col-lg-6 my-2">
+        <h3 class="font-weight-bold"><%= @interior_and_landscape.name %></h3>
+        <p><%= @interior_and_landscape.description %></p>
+
+        <% if @interior_and_landscape.rab_image.attached? %>
+          <div class="mb-3">
+            <span class="text-primary cursor-pointer" data-toggle="modal" data-target="#rab-image">RAB</span>
+          </div>
+          <%= render "home/service_solution/interior_and_landscape/image_modal", image: @interior_and_landscape.rab_image, modal_id: "rab-image" %>
+        <% end %>
+
+        <h5 class="">
+          <%= number_to_currency(@interior_and_landscape.price, locale: :id, unit: "Rp ", precision: 0, delimiter: ".") %>
+        </h5>
+        <%= link_to(whatsapp_path(phone: "85336404078", message: "#{@interior_and_landscape.try(:whatsapp_messages)}"), target: "_blank") do %>
+          <button class="btn btn-lg btn-success my-3">
+            <i class="fab fa-whatsapp"></i>
+            Chat lewat WhatsApp
+          </button>
+        <% end %>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  .img-primary {
+    height: 350px;
+    object-fit: cover;
+  }
+
+  .img-secondary {
+    height: 80px;
+    object-fit: cover;
+  }
+</style>

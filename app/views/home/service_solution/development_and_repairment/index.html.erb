@@ -1,0 +1,30 @@
+<div class="container mt-5 mb-5">
+  <h1 style="color: #296cc7;">Bangun & Renovasi</h1>
+  <p class="mt-5">
+    Ruang lingkup pekerjaan yang dilayani antara lain, konsep desain, gambar
+    arsitek baik berupa gambar kerja, gambar IMB, gambar 3 dimensi, bahkan
+    sampai perencanaan anggaran biaya bangunan.
+  </p>
+
+  <section>
+    <div class="text-center mb-4">
+      <h3>Pembangunan Rumah</h3>
+    </div>
+    <div class="row">
+      <% @house_developments.each do |house_development| %>
+        <%= render "home/service_solution/development_and_repairment/development", house_development: house_development, categories: @house_development_categories %>
+      <% end %>
+    </div>
+  </section>
+
+  <section>
+    <div class="text-center mb-4">
+      <h3>Renovasi</h3>
+    </div>
+    <div class="row">
+      <% @house_repairments.each do |house_repairment| %>
+        <%= render "home/service_solution/development_and_repairment/repairment", house_repairment: house_repairment, categories: @house_repairment_categories %>
+      <% end %>
+    </div>
+  </section>
+</div>

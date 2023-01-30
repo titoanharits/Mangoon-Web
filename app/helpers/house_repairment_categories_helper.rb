@@ -1,0 +1,2 @@
+module HouseRepairmentCategoriesHelper
+end

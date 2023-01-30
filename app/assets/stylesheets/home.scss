@@ -1,0 +1,67 @@
+html {
+  scroll-behavior: smooth;
+}
+
+section {
+  padding: 4em 0;
+}
+
+.nav-link:hover{
+  color: blue;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.header {
+  // background-image: linear-gradient(rgba(32, 32, 32, 0.57), rgba(32, 32, 32, 0.57)), image-url('bg-1.png');
+  background-size: cover;
+  // height: 100vh;
+  // box-sizing: border-box;
+}
+
+.abm-icon {
+  background-image: image-url('abm-icon.svg');
+  background-position: center center;
+  height: 49px;
+  width: 48px;
+}
+
+.nav-bar .menu {
+  display: none;    
+}
+
+.service-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .nav-bar .fa-bars {
+    display: none;
+  }
+
+  .service-content {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+  }
+
+  .nav-bar .menu {
+    display: block;    
+  }
+}
+
+.carousel-caption{
+  text-align: left;
+}
+
+.carousel-item {
+  height: 50vh;
+}
+
+.banner-image{
+  filter: brightness(50%);
+}

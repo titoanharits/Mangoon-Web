@@ -1,0 +1,42 @@
+<div class="col-md-6">
+  <div class="card shadow mb-4">
+    <div class="card-header py-3">
+      <span class="text-primary font-weight-bold d-flex align-items-center ">Produk <%= @interior_and_landscape.interior_and_landscape_category.name%> <%= @interior_and_landscape.name %></span>
+    </div>
+    <div class="card-body">
+      <dl class="dl-horizontal">
+        <dt>Deskripsi</dt>
+        <dd><%= @interior_and_landscape.description %></dd>
+        <dt>Whatsapp Message</dt>
+        <dd><%= @interior_and_landscape.whatsapp_messages %></dd>
+        <dt>Harga</dt>
+        <dd><%= @interior_and_landscape.price %></dd>
+        <dt>Gambar Produk</dt>
+        <dd>
+          <% @interior_and_landscape.images.each do |image| %>
+              <% if image.representable? %>
+                <%= image_tag image.representation(resize_to_limit: [250, 250]) %>
+              <% else %>
+                <%= link_to rails_blob_path(image, disposition: "attachment") do %>
+                  <%= image_tag "placeholder.png", alt: "Download image" %>
+                <% end %>
+              <% end %>
+          <% end %>
+        </dd>
+        <dt>Rancangan Biaya</dt>
+        <dd>
+          <% if @interior_and_landscape.rab_image.representable? %>
+            <%= image_tag @interior_and_landscape.rab_image.representation(resize_to_limit: [250, 250]) %>
+          <% end %>
+        </dd>
+      </dl>
+
+
+    </div>
+    <div class="card-footer">
+      <%= link_to interior_and_landscapes_path, class: "btn btn-danger" do %>
+        <i class="fa fa-caret-left"></i> <span>Kembali</span>
+      <% end %>
+    </div>
+  </div>
+</div>

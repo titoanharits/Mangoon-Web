@@ -1,0 +1,52 @@
+<div class="col-md-6">
+  <div class="card shadow mb-4">
+    <div class="card-header py-3">
+      <span class="text-primary font-weight-bold d-flex align-items-center ">Paket Bangun Rumah <%= @house_development.name %></span>
+    </div>
+    <div class="card-body">
+      <dl class="dl-horizontal">
+        <dt>Deskripsi</dt>
+        <dd><%= @house_development.description %></dd>
+        <dt>Whatsapp Message</dt>
+        <dd><%= @house_development.whatsapp_messages %></dd>
+        <dt>Harga</dt>
+        <dd><%= @house_development.price %></dd>
+      </dl>
+
+      <% @house_development.images.each do |image| %>
+          <% if image.representable? %>
+            <%= image_tag image.representation(resize_to_limit: [250, 250]) %>
+          <% else %>
+            <%= link_to rails_blob_path(image, disposition: "attachment") do %>
+              <%= image_tag "placeholder.png", alt: "Download image" %>
+            <% end %>
+          <% end %>
+      <% end %>
+
+    </div>
+  </div>
+</div>
+
+<div class="col-md-6">
+  <div class="card shadow mb-4">
+    <div class="card-header py-3">
+      <span class="text-primary font-weight-bold d-flex align-items-center ">Detail Paket <%= @house_development.name %></span>
+    </div>
+    <div class="card-body">
+      <ul>
+        <% @house_development.house_development_items.each do |item| %>
+          <li>
+            <b> <%= item.house_development_category.name %> </b>
+          </li>
+          <%= item.name %>
+        <% end %>
+      </ul>
+    </div>
+    
+    <div class="card-footer">
+      <%= link_to house_developments_path, class: "btn btn-danger" do %>
+        <i class="fa fa-caret-left"></i> <span>Kembali</span>
+      <% end %>
+    </div>
+  </div>
+</div>

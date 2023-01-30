@@ -1,0 +1,2 @@
+module ArchitectureDesignItemsHelper
+end

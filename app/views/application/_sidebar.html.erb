@@ -1,0 +1,96 @@
+<ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+  <!-- Sidebar - Brand -->
+  <a class="sidebar-brand d-flex align-items-center justify-content-center" href="<%= root_path %>">
+    <div class="sidebar-brand-icon rotate-n-15">
+      <i class="fas fa-laugh-wink"></i>
+    </div>
+    <div class="sidebar-brand-text mx-3">ABM Management</div>
+  </a>
+
+  <!-- Divider -->
+  <hr class="sidebar-divider my-0">
+
+  <!-- Nav Item - Dashboard -->
+  <li class="nav-item <%="active" if controller_name == "dashboard" %>">
+    <%= link_to root_path, class: "nav-link" do %>
+      <i class="fas fa-fw fa-tachometer-alt"></i>
+      <span>Dashboard</span>
+    <% end %>
+  </li>
+
+  <!-- Divider -->
+  <hr class="sidebar-divider">
+
+  <!-- Heading -->
+  <div class="sidebar-heading">
+    Service Solution 
+  </div>
+
+  <!-- Nav Item - Pages Collapse Menu -->
+  <li class="nav-item <%="active" if ["architecture_designs", "architecture_design_categories", "house_repairments", "house_repairment_categories"].include?(controller_name) %>">
+    <a class="nav-link" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true" aria-controls="collapseTwo" href="#" >
+      <i class="fas fa-fw fa-briefcase"></i>
+      <span>Menu Paket</span>
+    </a>
+    <div id="collapseTwo" class="collapse <%="show" if ["architecture_designs", "architecture_design_categories", "house_repairments", "house_repairment_categories", "house_developments", "house_development_categories"].include?(controller_name) %>" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
+      <div class="bg-white py-2 collapse-inner rounded">
+        <h6 class="collapse-header">Desain Arsitektur</h6>
+        <a class="collapse-item <%="active" if controller_name == "architecture_designs" %>" href="<%= architecture_designs_path %>">Paket Arsitektur</a>
+        <a class="collapse-item <%="active" if controller_name == "architecture_design_categories" %>" href="<%= architecture_design_categories_path %>">Kategori Arsitektur</a>
+
+        <h6 class="collapse-header">Renovasi Rumah</h6>
+        <a class="collapse-item <%="active" if controller_name == "house_repairments" %>" href="<%= house_repairments_path %>">Paket Renovasi</a>
+        <a class="collapse-item <%="active" if controller_name == "house_repairment_categories" %>" href="<%= house_repairment_categories_path %>">Kategori Renovasi</a>
+
+        <h6 class="collapse-header">Bangun Rumah</h6>
+        <a class="collapse-item <%="active" if controller_name == "house_developments" %>" href="<%= house_developments_path%>">Paket Bangun Rumah</a>
+        <a class="collapse-item <%="active" if controller_name == "house_development_categories" %>" href="<%= house_development_categories_path%>">Kategori Bangun Rumah</a>
+      </div>
+    </div>
+  </li>
+
+  <li class="nav-item <%="active" if ["interior_and_landscapes", "canopy_and_fences"].include?(controller_name) %>">
+    <a class="nav-link" data-toggle="collapse" data-target="#collapseThree" aria-expanded="true" aria-controls="collapseThree" href="#" >
+      <i class="fas fa-fw fa-gavel"></i>
+      <span>Menu Produk</span>
+    </a>
+    <div id="collapseThree" class="collapse <%="show" if ["interior_and_landscapes", "canopy_and_fences"].include?(controller_name) %>" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
+      <div class="bg-white py-2 collapse-inner rounded">
+        <h6 class="collapse-header">Atur Produk</h6>
+        <a class="collapse-item <%="active" if controller_name == "interior_and_landscapes" %>" href="<%= interior_and_landscapes_path %>">Interior & Landscape</a>
+        <a class="collapse-item <%="active" if controller_name == "canopy_and_fences" %>" href="<%= canopy_and_fences_path %>">Kanopi & Pagar</a>
+      </div>
+    </div>
+  </li>
+ 
+
+  <!-- Divider -->
+  <hr class="sidebar-divider">
+
+  <div class="sidebar-heading">
+    Landing Page Setting
+  </div>
+  
+  <li class="nav-item <%="active" if controller_name == "faqs" %>">
+    <%= link_to faqs_path, class: "nav-link" do %>
+      <i class="fa fa-question-circle"></i>
+      <span>FAQ</span>
+    <% end %>
+  </li>
+
+  <li class="nav-item <%="active" if controller_name == "banners" %>">
+    <%= link_to banners_path, class: "nav-link" do %>
+      <i class="fa fa-question-circle"></i>
+      <span>Banner</span>
+    <% end %>
+  </li>
+
+  <!-- Divider -->
+  <hr class="sidebar-divider d-none d-md-block">
+
+  <!-- Sidebar Toggler (Sidebar) -->
+  <div class="text-center d-none d-md-inline">
+    <button class="rounded-circle border-0" id="sidebarToggle"></button>
+  </div>
+
+</ul>

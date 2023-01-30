@@ -1,0 +1,32 @@
+<div class="container mt-5 mb-5">
+  <h1 style="color: #296cc7;">Interior & Landscape</h1>
+  <p class="mt-5">
+    Ruang lingkup pekerjaan yang dilayani antara lain, konsep desain, gambar
+    arsitek baik berupa gambar kerja, gambar IMB, gambar 3 dimensi, bahkan
+    sampai perencanaan anggaran biaya bangunan.
+  </p>
+
+
+  <% @interior_and_landscape_categories.each do |c| %>
+    <div class="item">
+      <h2 class="mb-4"><%= c.name %></h2>
+      <div class="row">
+        <% c.interior_and_landscapes.each do |item| %>
+          <%= render "home/service_solution/interior_and_landscape/item", item: item %>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<script>
+  function onItemClick(id) {
+    window.location.href = `<%= interior_and_landscape_service_solution_path(id: "") %>${id}`
+  }
+</script>
+
+<style>
+  .item {
+    margin: 4em 0;
+  }
+</style>

@@ -1,0 +1,30 @@
+<div class="container mt-5 mb-5">
+  <h1 style="color: #296cc7;">Pembuatan Pagar & Kanopi</h1>
+  <p class="mt-5">
+    Ruang lingkup pekerjaan yang dilayani antara lain, konsep desain, gambar
+    arsitek baik berupa gambar kerja, gambar IMB, gambar 3 dimensi, bahkan
+    sampai perencanaan anggaran biaya bangunan.
+  </p>
+
+  <section>
+    <div>
+      <h2 class="">Pagar</h2>
+      <div class="row">
+        <% CanopyAndFence.fences.each do |item| %>
+          <%= render "home/service_solution/fence_and_canopies/item", item: item %>
+        <% end %>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div>
+      <h2 class="">Kanopi</h2>
+      <div class="row">
+        <% CanopyAndFence.canopies.each do |item| %>
+          <%= render "home/service_solution/fence_and_canopies/item", item: item %>
+        <% end %>
+      </div>
+    </div>
+  </section>
+</div>

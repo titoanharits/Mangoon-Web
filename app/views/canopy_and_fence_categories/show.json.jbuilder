@@ -1,0 +1,1 @@
+json.partial! "canopy_and_fence_categories/canopy_and_fence_category", canopy_and_fence_category: @canopy_and_fence_category

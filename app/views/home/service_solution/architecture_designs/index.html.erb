@@ -1,0 +1,14 @@
+<div class="container mt-5">
+  <h1 style="color: #296cc7;">Desain Arsitektur</h1>
+  <p class="mt-5">
+    Ruang lingkup pekerjaan yang dilayani antara lain, konsep desain, gambar
+    arsitek baik berupa gambar kerja, gambar IMB, gambar 3 dimensi, bahkan
+    sampai perencanaan anggaran biaya bangunan.
+  </p>
+
+  <section>
+    <% @architecture_designs.each do |architecture_design| %>
+      <%= render "home/service_solution/architecture_designs/item", architecture_design: architecture_design %>
+    <% end %>
+  </section>
+</div>

@@ -1,0 +1,2 @@
+module CanopyAndFenceCategoriesHelper
+end

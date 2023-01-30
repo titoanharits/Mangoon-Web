@@ -1,0 +1,10 @@
+<% unless flash.empty? %>
+  <% flash.each do |key, value| %>
+    <% if value.to_s.strip != "true" %>
+      <div class="<%= flash_class(key) %>">
+        <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
+        <%= value.html_safe %>
+      </div>
+    <% end %>
+  <% end %>
+<% end %>
