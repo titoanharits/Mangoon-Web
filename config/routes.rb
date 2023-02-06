@@ -1,6 +1,4 @@
 Rails.application.routes.draw do
-  resources :banners
-  resources :faqs
   resources :canopy_and_fences
   resources :canopy_and_fence_categories
   resources :interior_and_landscapes
@@ -42,5 +40,5 @@ Rails.application.routes.draw do
     get '/fence_and_canopies/:id', to: 'home#fence_and_canopy_details', as: 'fence_and_canopy_service_solution'
   end
 
-  root to: "home#index"
+  root to: "home#service_solution"
 end
