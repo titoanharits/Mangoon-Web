@@ -33,5 +33,5 @@ Rails.application.routes.draw do
     get '/fence_and_canopies/:id', to: 'home#fence_and_canopy_details', as: 'fence_and_canopy_service_solution'
   end
 
-  root to: "home#service_solution"
+  root to: "home#index"
 end
