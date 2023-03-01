@@ -1,29 +1,22 @@
 Rails.application.routes.draw do
-  resources :canopy_and_fences
-  resources :canopy_and_fence_categories
-  resources :interior_and_landscapes
-  resources :house_development_items
-  resources :house_development_categories
-  resources :house_developments
-  resources :house_repairment_items
-  resources :house_repairment_categories
-  resources :house_repairments
   constraints subdomain: "admin" do
     devise_for :users
 
-    # root to: "home#index", as: :subdomain_root
     root to: "dashboard#index", as: :subdomain_root
-    resources :architecture_design_categories
     resources :architecture_designs do
       resources :architecture_design_items
     end
+    resources :architecture_design_categories
+    resources :canopy_and_fences
+    resources :canopy_and_fence_categories
+    resources :interior_and_landscapes
+    resources :house_development_items
+    resources :house_development_categories
+    resources :house_developments
+    resources :house_repairment_items
+    resources :house_repairment_categories
+    resources :house_repairments
   end
-
-  get '/developer', to: 'home#developer'
-  get '/products', to: 'home#products'
-  get '/product', to: 'home#product'
-  get '/investment', to: 'home#investment'
-  get '/whatsapp', to: 'home#whatsapp'
 
   scope :service_solution do
     get '/', to: 'home#service_solution', as: 'service_solution'
