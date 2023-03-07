@@ -2,14 +2,6 @@ html {
   scroll-behavior: smooth;
 }
 
-section {
-  padding: 4em 0;
-}
-
-.nav-link:hover{
-  color: blue;
-}
-
 .cursor-pointer {
   cursor: pointer;
 }
@@ -32,12 +24,6 @@ section {
   display: none;    
 }
 
-.service-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
 @media (min-width: 768px) {
   .nav-bar .fa-bars {
     display: none;
@@ -52,16 +38,4 @@ section {
   .nav-bar .menu {
     display: block;    
   }
-}
-
-.carousel-caption{
-  text-align: left;
-}
-
-.carousel-item {
-  height: 50vh;
-}
-
-.banner-image{
-  filter: brightness(50%);
 }

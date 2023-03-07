@@ -1,81 +1,100 @@
-<div class="container mt-5">
-  <h1 style="color: #296cc7;">Service Solution</h1>
-  <p class="mt-5">
-    <span class="font-weight-bold"></span> Membangun rumah menjadi lebih mudah dan murah.
-  </p>
-  <p>
-    Memungkinkan kamu mendapatkan hunion yang benar-benar sesuai dengan keinginan.
-  </p>
+<section class="banner">
+  <div class="container">
+    <h1>asdf</h1>
+  </div>
+</section>
 
-  <section>
-    <h4 class="font-weight-bold text-center mb-5" style="color: #296cc7;">Layanan kami</h4>
-    <div class="row text-center justify-content-center">
-      <a class="col-12 col-lg-2 p-4 m-2 btn btn-clear" href="<%= architecture_designs_service_solutions_path %>">
-        <i class="fas fa-pencil-ruler fa-2x m-2"></i>
-        <div class="h-50 d-flex align-items-center justify-content-center w-100">
-          <h5>Desain Arsitektur</h5>
+<section class="content1 d-md-none d-lg-block d-flex justify-content-center">
+  <%= image_tag "architecture_design.jpg", id: "menu_img" %>
+  <div class="container">
+    <div class="top text-white">
+      <div class="left d-flex align-items-center justify-content-center">
+        <div>
+          <div id="menu_title" class="title">Desain Arsitektur</div>
+          <span id="menu_text">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quasi ut sed maiores totam</span>
         </div>
-      </a>
+      </div>
+      <div class="d-flex align-items-center">
+        <i class="fas fa-angle-left fa-2x mr-3 cursor-pointer" onclick="slideMenu(320)"></i>
+      </div>
+      <div class="right d-flex align-items-center ">
+        <div class="menu-container">
+          <%= link_to home_architecture_designs_path, class: "text-decoration-none text-white" do %>
+            <div class="item" title="Desain Arsitektur" imgUrl="<%= image_path "architecture_design.jpg"%>">
+              <%= image_tag "architecture_design.jpg"%>
+              <h1>Desain Arsitektur</h1>
+            </div>
+          <% end %>
 
-      <a class="col-12 col-lg-2 p-4 m-2 btn btn-clear" href="<%= interior_and_landscape_service_solutions_path %>">
-        <i class="fas fa-spray-can fa-2x m-2"></i>
-        <div class="h-50 d-flex align-items-center justify-content-center w-100">
-          <h5>Interior & Landscape</h5>
-        </div>
-      </a>
+          <%= link_to home_interior_and_landscapes_path, class: "text-decoration-none text-white" do %>
+            <div class="item" title="Interior & Landscape" imgUrl="<%= image_path "interior_landscape.jpg"%>">
+              <%= image_tag "interior_landscape.jpg" %>
+              <h1>Interior & Landscape</h1>
+            </div>
+          <% end %>
 
-      <a class="col-12 col-lg-2 p-4 m-2 btn btn-clear" href="<%= servis_tukang_service_solutions_path %>">
-        <i class="fas fa-people-carry fa-2x m-2"></i>
-        <div class="h-50 d-flex align-items-center justify-content-center w-100">
-          <h5>Servis Tukang</h5>
-        </div>
-      </a>
+          <%= link_to home_servis_tukang_path, class: "text-decoration-none text-white" do %>
+            <div class="item" title="Service Tukang" imgUrl="<%= image_path "tukang.jpg"%>">
+              <%= image_tag "tukang.jpg" %>
+              <h1>Service Tukang</h1>
+            </div>
+          <% end %>
 
-      <a class="col-12 col-lg-2 p-4 m-2 btn btn-clear" href="<%= development_and_repairment_service_solutions_path %>">
-        <i class="fas fa-tools fa-2x m-2"></i>
-        <div class="h-50 d-flex align-items-center justify-content-center w-100">
-          <h5>Bangun & Renovasi</h5>
-        </div>
-      </a>
+          <%= link_to home_development_and_repairments_path, class: "text-decoration-none text-white" do %>
+            <div class="item" title="Bangun & Renovasi" imgUrl="<%= image_path "bangun_renovasi.jpg"%>">
+              <%= image_tag "bangun_renovasi.jpg" %>
+              <h1>Bangun & Renovasi</h1>
+            </div>
+          <% end %>
 
-      <a class="col-12 col-lg-2 p-4 m-2 btn btn-clear" href="<%= fence_and_canopies_service_solutions_path %>">
-        <i class="fas fa-torii-gate fa-2x m-2"></i>
-        <div class="h-50 d-flex align-items-center justify-content-center w-100">
-          <h5>Pembuatan Pagar & Kanopi</h5>
+          <%= link_to home_fence_and_canopies_path, class: "text-decoration-none text-white" do %>
+            <div class="item" title="Pagar & Kanopi" imgUrl="<%= image_path "fence.jpg"%>">
+              <%= image_tag "fence.jpg" %>
+              <h1>Pagar & Kanopi</h1>
+            </div>
+          <% end %>
         </div>
-      </a>
+      </div>
+      <div class="d-flex align-items-center">
+        <i class="fas fa-angle-right fa-2x ml-3 cursor-pointer" onclick="slideMenu(-320)"></i>
+      </div>
+      
     </div>
-  </section>
-
-  <section>
-    <h4 class="font-weight-bold text-center mb-5" style="color: #296cc7;">Bantu kami untuk mengetahui kebutuhan anda?</h4>
-    <div class="row text-center justify-content-center">
-      <div class="col-12 col-lg-3 m-5">
-        <div><i class="fab fa-wpforms fa-4x" style="color: #296cc7;"></i></div>
-        <h5 class="font-weight-bold mt-3" style="color: #296cc7;">1. Isi kebutuhan</h5>
-        <div>Informasikan kepada kami kebutuhan anda dengan menjawab beberapa pertanyaan</div>
-      </div>
-      <div class="col-12 col-lg-3 m-5">
-        <div><i class="far fa-clock fa-4x" style="color: #296cc7;"></i></div>
-        <h5 class="font-weight-bold mt-3" style="color: #296cc7;">2. Tunggu beberapa saat</h5>
-        <div>Dapatkan sampai dengan enam penawaran dari penyedia jasa yang sesuai dengan kebutuhan anda</div>
-      </div>
-      <div class="col-12 col-lg-3 m-5">
-        <div><i class="fas fa-tasks fa-4x" style="color: #296cc7;"></i></div>
-        <h5 class="font-weight-bold mt-3" style="color: #296cc7;">3. Pilih yang terbaik</h5>
-        <div>Bandingkan penawaran dan profil usaha penyedia jasa lalu hubungi penyedia jasa yang anda inginkan</div>
-      </div>
-    </div>
-    <div class="row mt-2 mb-5 justify-content-center">
-      <div class="col-12 col-lg-4">
-        <button class="btn btn-block btn-primary btn-lg">Dapatkan Penawaran</button>
-      </div>
+    <div class="bottom d-flex align-items-center justify-content-center text-white">
+      <h3>Beritahu kami kebutuhan anda</h3>
     </div>
   </div>
-  
+</section>
+
+<section class="content2">
+    <div class="one">
+      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Similique eos laboriosam, eaque earum aliquam sint.</p>
+      <h3>Isi Kebutuhan</h3>
+      <h1>1.</h1>
+    </div>
+    <div class="two">
+      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Similique eos laboriosam, eaque earum aliquam sint.</p>
+      <h3>Tunggu Beberapa Saat</h3>
+      <h1>2.</h1>
+    </div>
+    <div class="three">
+      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Similique eos laboriosam, eaque earum aliquam sint.</p>
+      <h3>Tunggu Beberapa Saat</h3>
+      <h1>3.</h1>
+    </div>
+</section>
+
+<section class="content3">
+  <div class="container d-flex justify-content-center">
+    Dapatkan Penawaran
+  </div>
 </section>
 
 <style>
+  body {
+    background-color: var(--color6);
+  }
+
   .btn-clear {
     position: relative;
     top: 5px;
@@ -87,7 +106,158 @@
     color: #296cc7;
   }
 
-  .section {
-    margin-top: 5em;
+  section.banner {
+    height: 900px;
   }
+
+  section.content1 {
+    height: 900px;
+  }
+
+  section.content1>img {
+    width: 100%;
+    /* width: 1905px; */
+    height: 900px;
+    position: absolute;
+    z-index: -1;
+    object-fit: cover;
+    filter: brightness(40%);
+  }
+
+  section.content1 .top {
+    overflow: hidden;
+    height: 800px;
+    display: flex;
+  }
+
+  section.content1 .bottom {
+  }
+
+  section.content1 .left {
+    margin-right: 3em;
+  }
+  
+  section.content1 .left .title {
+    font-size: 3em;
+    line-height: 1em;
+  }
+
+  section.content1 .right {
+    overflow: hidden;
+  }
+
+  section .menu-container {
+    display: flex;
+    /* justify-content: space-between; */
+    position: relative;
+    left: 0px;
+    gap: 2em;
+    transition: transform .5s;
+  }
+
+  .menu-container .item {
+    position: relative;
+    top: 0em;
+    width: 300px;
+    height: 600px;
+    background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.5));
+  }
+
+  .menu-container .item:hover {
+    cursor: pointer;
+    top: -1em;
+    transition: all 100ms ease;
+  }
+
+  .menu-container .item h1 {
+    margin: 0 .5em;
+    position: relative;
+    top: -3em;
+  }
+
+  .menu-container .item img {
+    position: relative;
+    width: 300px;
+    height: 600px;
+    object-fit: cover;
+    z-index: -1;
+  }
+
+  section.content2 {
+    width: 100%;
+    height: 900px;
+    display: flex;
+    justify-content: center;
+    background: var(--color6);
+  }
+
+  .content2 > div {
+    padding: 2em;
+    display: flex;
+    flex-direction: column-reverse;
+    flex-grow: 1;
+  }
+
+  .content2 h1 {
+    font-size: 3em;
+    font-weight: 800;
+  }
+
+  .content2 h3 {
+    font-weight: 800;
+  }
+
+  .content2 .one {
+    background: #dac998;
+    color: #25190e;
+  }
+
+  .content2 .two {
+    background: #928152;
+    color: #edf3e5;
+  }
+
+  .content2 .three {
+    background: #514528;
+    color: #ddcaa2;
+  }
+
+  .content3 {
+    background: #0f0a0b;
+    padding: 1em 0;
+    color: #edf3e5;
+    font-size: 2.5em;
+    font-weight: bold;
+  }
+
 </style>
+
+<script>
+  $("section .menu-container .item").on("mouseenter", function (e) {
+    document.getElementById("menu_img").src = e.currentTarget.getAttribute("imgUrl")
+
+    $("#menu_title").text(e.currentTarget.getAttribute("title"))
+  })
+
+  function slideMenu(amount) {
+    e = $(".menu-container")
+    slide = (e.data("slide") || 0) + amount
+
+    if (slide < -900) {
+      slide = -900
+    }
+
+    if (slide > 0) {
+      slide = 0
+    }
+    
+    e.css({
+      transform: `translateX(${slide}px)`
+    })
+
+    e.data('slide', slide)
+
+    console.log(e.data('slide'))
+  }
+
+</script>

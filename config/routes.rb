@@ -18,20 +18,17 @@ Rails.application.routes.draw do
     resources :house_repairments
   end
 
-  scope :service_solution do
-    get '/', to: 'home#service_solution', as: 'service_solution'
-    get '/architecture_designs', to: 'home#architecture_designs', as: 'architecture_designs_service_solutions'
+  get '/architecture_designs', to: 'home#architecture_designs', as: 'home_architecture_designs'
 
-    get '/interior_and_landscapes', to: 'home#interior_and_landscapes', as: 'interior_and_landscape_service_solutions'
-    get '/interior_and_landscape/:id', to: 'home#interior_and_landscape_details', as: 'interior_and_landscape_service_solution'
-    
-    get '/development_and_repairments', to: 'home#development_and_repairments', as: 'development_and_repairment_service_solutions'
+  get '/interior_and_landscapes', to: 'home#interior_and_landscapes', as: 'home_interior_and_landscapes'
+  get '/interior_and_landscape/:id', to: 'home#interior_and_landscape_details', as: 'home_interior_and_landscape'
+  
+  get '/development_and_repairments', to: 'home#development_and_repairments', as: 'home_development_and_repairments'
 
-    get '/servis_tukang', to: 'home#servis_tukang', as: 'servis_tukang_service_solutions'
-    
-    get '/fence_and_canopies', to: 'home#fence_and_canopies', as: 'fence_and_canopies_service_solutions'
-    get '/fence_and_canopies/:id', to: 'home#fence_and_canopy_details', as: 'fence_and_canopy_service_solution'
-  end
+  get '/servis_tukang', to: 'home#servis_tukang', as: 'home_servis_tukang'
+  
+  get '/fence_and_canopies', to: 'home#fence_and_canopies', as: 'home_fence_and_canopies'
+  get '/fence_and_canopies/:id', to: 'home#fence_and_canopy_details', as: 'home_fence_and_canopy'
 
   root to: "home#index"
 end
