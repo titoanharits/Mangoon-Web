@@ -42,3 +42,7 @@ $fa-font-path: '@fortawesome/fontawesome-free/webfonts';
   --color5: #e5e2dc;
   --color6: #2d3118;
 }
+
+.full-height {
+  min-height: calc(100vh - 70px - 150px)
+}
