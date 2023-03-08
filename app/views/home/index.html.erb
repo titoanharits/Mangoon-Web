@@ -4,7 +4,7 @@
   </div>
 </section>
 
-<section class="content1 d-md-none d-lg-block d-flex justify-content-center">
+<section class="content1 d-none d-lg-flex justify-content-center">
   <%= image_tag "architecture_design.jpg", id: "menu_img" %>
   <div class="container">
     <div class="top text-white">
@@ -62,6 +62,39 @@
     </div>
     <div class="bottom d-flex align-items-center justify-content-center text-white">
       <h3>Beritahu kami kebutuhan anda</h3>
+    </div>
+  </div>
+</section>
+
+<section class="content1-mobile d-lg-none">
+  <div class="item-mobile">
+    <%= image_tag "architecture_design.jpg"%>
+    <div>
+      Desain Arsitektur
+    </div>
+  </div>
+  <div class="item-mobile">
+    <%= image_tag "interior_landscape.jpg"%>
+    <div>
+      Interior & Lanscape
+    </div>
+  </div>
+  <div class="item-mobile">
+    <%= image_tag "tukang.jpg"%>
+    <div>
+      Servis Tukang
+    </div>
+  </div>
+  <div class="item-mobile">
+    <%= image_tag "bangun_renovasi.jpg"%>
+    <div>
+      Bangun & Renovasi
+    </div>
+  </div>
+  <div class="item-mobile">
+    <%= image_tag "fence.jpg"%>
+    <div>
+      Pagar & Kanopi
     </div>
   </div>
 </section>
@@ -230,6 +263,36 @@
     font-weight: bold;
   }
 
+  .content1-mobile {
+   font-size: 2em;
+  }
+  
+  .item-mobile {
+    color: #fff;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 5em;
+    transition: all 200ms ease;
+  }
+
+  .item-mobile:hover {
+    filter: brightness(150%);
+    cursor: pointer;
+  }
+
+  .item-mobile>div {
+    padding: 0 1em;
+  }
+  
+  .item-mobile>img {
+    position: absolute;
+    width: 100%;
+    height: 5em;
+    z-index: -1;
+    object-fit: cover;
+    filter: brightness(40%);
+  }
 </style>
 
 <script>
