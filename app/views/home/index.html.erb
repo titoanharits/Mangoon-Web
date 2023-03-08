@@ -67,54 +67,93 @@
 </section>
 
 <section class="content1-mobile d-lg-none">
-  <div class="item-mobile">
-    <%= image_tag "architecture_design.jpg"%>
-    <div>
-      Desain Arsitektur
+  <%= link_to home_architecture_designs_path do %>
+    <div class="item-mobile">
+      <%= image_tag "architecture_design.jpg"%>
+      <div>
+        <h1>
+          Desain Arsitektur
+        </h1>
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestias incidunt quia delectus tempora mollitia saepe!
+        </p>
+      </div>
     </div>
-  </div>
-  <div class="item-mobile">
-    <%= image_tag "interior_landscape.jpg"%>
-    <div>
-      Interior & Lanscape
+  <% end %>
+
+  <%= link_to home_interior_and_landscapes_path do %>
+    <div class="item-mobile">
+      <%= image_tag "interior_landscape.jpg"%>
+      <div>
+        <h1>
+          Interior & Lanscape
+        </h1>
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestias incidunt quia delectus tempora mollitia saepe!
+        </p>
+      </div>
     </div>
-  </div>
-  <div class="item-mobile">
-    <%= image_tag "tukang.jpg"%>
-    <div>
-      Servis Tukang
+  <% end %>
+
+  <%= link_to home_servis_tukang_path do %>
+    <div class="item-mobile">
+      <%= image_tag "tukang.jpg"%>
+      <div>
+        <h1>
+          Servis Tukang
+        </h1>
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestias incidunt quia delectus tempora mollitia saepe!
+        </p>
+      </div>
     </div>
-  </div>
-  <div class="item-mobile">
-    <%= image_tag "bangun_renovasi.jpg"%>
-    <div>
-      Bangun & Renovasi
+  <% end %>
+  
+  <%= link_to home_development_and_repairments_path do %>
+    <div class="item-mobile">
+      <%= image_tag "bangun_renovasi.jpg"%>
+      <div>
+        <h1>
+          Bangun & Renovasi
+        </h1>
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestias incidunt quia delectus tempora mollitia saepe!
+        </p>
+      </div>
     </div>
-  </div>
-  <div class="item-mobile">
-    <%= image_tag "fence.jpg"%>
-    <div>
-      Pagar & Kanopi
+  <% end %>
+
+  <%= link_to home_fence_and_canopies_path do %>
+    <div class="item-mobile">
+      <%= image_tag "fence.jpg"%>
+      <div>
+        <h1>
+          Pagar & Kanopi
+        </h1>
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestias incidunt quia delectus tempora mollitia saepe!
+        </p>
+      </div>
     </div>
-  </div>
+  <% end %>
 </section>
 
 <section class="content2">
-    <div class="one">
-      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Similique eos laboriosam, eaque earum aliquam sint.</p>
-      <h3>Isi Kebutuhan</h3>
-      <h1>1.</h1>
-    </div>
-    <div class="two">
-      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Similique eos laboriosam, eaque earum aliquam sint.</p>
-      <h3>Tunggu Beberapa Saat</h3>
-      <h1>2.</h1>
-    </div>
-    <div class="three">
-      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Similique eos laboriosam, eaque earum aliquam sint.</p>
-      <h3>Tunggu Beberapa Saat</h3>
-      <h1>3.</h1>
-    </div>
+  <div class="one">
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Similique eos laboriosam, eaque earum aliquam sint.</p>
+    <h3>Isi Kebutuhan</h3>
+    <h1>1.</h1>
+  </div>
+  <div class="two">
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Similique eos laboriosam, eaque earum aliquam sint.</p>
+    <h3>Tunggu Beberapa Saat</h3>
+    <h1>2.</h1>
+  </div>
+  <div class="three">
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Similique eos laboriosam, eaque earum aliquam sint.</p>
+    <h3>Tunggu Beberapa Saat</h3>
+    <h1>3.</h1>
+  </div>
 </section>
 
 <section class="content3">
@@ -217,7 +256,7 @@
   }
 
   section.content2 {
-    width: 100%;
+    /* width: 100%; */
     height: 900px;
     display: flex;
     justify-content: center;
@@ -264,7 +303,6 @@
   }
 
   .content1-mobile {
-   font-size: 2em;
   }
   
   .item-mobile {
@@ -272,7 +310,7 @@
     display: flex;
     align-items: center;
     width: 100%;
-    height: 5em;
+    height: 150px;
     transition: all 200ms ease;
   }
 
@@ -282,13 +320,13 @@
   }
 
   .item-mobile>div {
-    padding: 0 1em;
+    padding: 0 30px;
   }
   
   .item-mobile>img {
     position: absolute;
     width: 100%;
-    height: 5em;
+    height: 150px;
     z-index: -1;
     object-fit: cover;
     filter: brightness(40%);
