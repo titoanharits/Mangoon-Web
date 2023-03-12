@@ -1,8 +1,33 @@
-<section class="banner">
-  <div class="container">
-    <h1>asdf</h1>
+<div class="banner d-flex">
+  <% if Banner.all.first.present? %>
+    <%= image_tag(Banner.all.first.image.representation(resize_to_limit: [1000, 1000]), alt: "...", id: 'header-banner')  %>
+  <% end %>
+
+  <div class="container d-flex align-items-center">
+    <div class="banner-text">
+
+      <h3 style="color: var(--navbar)"">MANGOON.ID</h3>
+      <h1 class="static-text">Wujudkan</h1>
+      <ul class="dynamic-text">
+        <li class="item-text"><h1>Rumah</h1></li>
+        <li class="item-text"><h1>Dapur</h1></li>
+        <li class="item-text"><h1>Kamar</h1></li>
+        <li class="item-text"><h1>Taman</h1></li>
+        <li class="item-text"><h1>Ruang Keluarga</h1></li>
+      </ul>
+      <br>
+      <h1 class="static-text">Impian Kamu!</h1>
+      <!-- <h1>Alvin Bhakti <br> Mandiri</h1>
+      <p>Solusi hunian untuk gaya hidup anda </p>
+      <br> -->
+
+      <br>
+      <br>
+
+      <%#= link_to "Dapatkan Penawaran Terbaik", new_user_offer_path, class: "btn btn-primary btn-lg" %>
+    </div>
   </div>
-</section>
+</div>
 
 <section class="content1 d-none d-lg-flex justify-content-center">
   <%= image_tag "architecture_design.jpg", id: "menu_img" %>
@@ -167,6 +192,96 @@
     background-color: var(--color6);
   }
 
+  /* Scrolling Text */
+  .dynamic-text,
+  .static-text {
+    display: inline-block;
+  }
+
+  .static-text{
+    margin-right: -25px;
+  }
+
+  .dynamic-text{
+    list-style: none;
+    position: absolute;
+    overflow: hidden;
+    height:100px;
+    color: var(--navbar);
+  }
+
+  .item-text {
+    position: relative;
+    top: 0;
+    animation: move 8s infinite 2s;
+    opacity: 1;
+    transition: opacity 0.5s ease, transform 0.5s ease; 
+  }
+
+  @keyframes move {
+    0% {
+      top: -5px; 
+    }
+    20% {
+      top: -90px;
+    }
+    40% {
+      top: -178px;
+    }
+    60% {
+      top: -270px;
+    }
+    80% {
+      top: -356px;
+    }
+  }
+/* end of scrolling text */
+
+/* Banner css*/
+  .banner .container{
+    height: calc(100vh - 70px);
+    position: flex;
+
+  }
+
+  .container .banner-text{
+    color: #ffffff;
+  }
+
+  .banner-text h1{
+    font-family: 'BannerFont';
+    font-size: 69px;
+  }
+
+  .banner-text p{
+    font-family: 'Quicksand', sans-serif;
+    font-size: 20px;
+  }
+
+  .card {
+    border-radius: 10px;
+  }
+
+  .banner {
+    min-height: calc(100vh - 70px);
+  }
+
+  .banner img {
+    object-fit: cover;
+    position: absolute;
+    top: -70px;
+    z-index: -1;
+    width: 100%;
+    height: calc(100vh + 70px);
+  }
+
+  .title {
+    margin-bottom: 2em;
+  }
+
+  /* end banner css*/
+
+
   .btn-clear {
     position: relative;
     top: 5px;
@@ -228,6 +343,7 @@
   }
 
   .menu-container .item {
+    border-radius: 15px;
     position: relative;
     top: 0em;
     width: 300px;
@@ -248,6 +364,7 @@
   }
 
   .menu-container .item img {
+    border-radius: 15px;
     position: relative;
     width: 300px;
     height: 600px;
@@ -361,4 +478,16 @@
     console.log(e.data('slide'))
   }
 
+  $(window).on("scroll", function() {
+    if($(window).scrollTop()) {
+      $('nav').addClass('navcolor');
+    }
+
+    else {
+      $('nav').removeClass('navcolor');
+    }
+  })
+
+  $('#header-banner').css({"filter": "blur(<%= Banner.first.blur ? Banner.first.blur_percent : 0 %>px) brightness(<%= Banner.first.darker ? Banner.first.darker_percent : 100 %>%)"});
+  
 </script>

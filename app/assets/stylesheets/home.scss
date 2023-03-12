@@ -2,10 +2,6 @@ html {
   scroll-behavior: smooth;
 }
 
-.cursor-pointer {
-  cursor: pointer;
-}
-
 .header {
   // background-image: linear-gradient(rgba(32, 32, 32, 0.57), rgba(32, 32, 32, 0.57)), image-url('bg-1.png');
   background-size: cover;
@@ -22,6 +18,13 @@ html {
 
 .nav-bar .menu {
   display: none;    
+}
+
+@font-face {
+  font-family: 'BannerFont';
+  src: url('/assets/TiltWarp.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
 }
 
 @media (min-width: 768px) {

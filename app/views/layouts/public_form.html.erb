@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Dapatkan Penawaran Terbaik</title>
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <%= favicon_link_tag asset_path('abm.png') %>
+
+    <%= stylesheet_link_tag 'application', media: 'all'%>
+    <%= javascript_pack_tag 'application', 'data-turbolinks-track': 'reload' %>
+  </head>
+  <body class="form-offer">
+    <div id="content-wrapper" class="d-flex flex-column">
+        <div class="container-fluid">
+          <%= yield %>
+        </div> 
+    </div>
+  </body>
+  <%= javascript_pack_tag 'plugins/sb-admin-2'%> <!-- , 'data-turbolinks-track': 'reload' -->
+</html>
+
+<style>
+  .form-offer{
+    background-color: #EDDBC7;
+    font-family: 'Quicksand', sans-serif !important;
+  }
+</style>

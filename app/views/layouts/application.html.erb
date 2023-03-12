@@ -20,6 +20,12 @@
       <%= yield %>
       <%= render "footer" %>
     </body>
+
+    <style>
+      body {
+        background-color: var(--color7);
+      }
+    </style>
   <% elsif user_signed_in? %>
     <body id="page-top">
       <!-- Page Wrapper -->

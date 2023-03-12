@@ -29,7 +29,7 @@ $fa-font-path: '@fortawesome/fontawesome-free/webfonts';
 @import '@fortawesome/fontawesome-free/scss/regular';
 @import '@fortawesome/fontawesome-free/scss/solid';
 // @import '@fortawesome/fontawesome-free/scss/regular';
-// @import '@fortawesome/fontawesome-free/scss/v4-shims';
+@import '@fortawesome/fontawesome-free/scss/v4-shims';
 
 @import "./login.css.scss";
 @import "./font.css";
@@ -40,9 +40,31 @@ $fa-font-path: '@fortawesome/fontawesome-free/webfonts';
   --color3: #5e5646;
   --color4: #fff5e5;
   --color5: #e5e2dc;
-  --color6: #2d3118;
+  --color6: #735751;
+  --color7: #f0efeb; //background web
+  --color8: #fffdfc;
+  --color9: #eddcd2;
+  --color10: #cb997e;
+  --blacktext: #2e2e2e;
+  //rekomendasi mas firman
+  --navbar: #dc5d1f;
+  --bgweb: #313b2e;
+  --cardbg1: #feffbd;
+  --cardbg2: #ebed7e;
+  --cardbg3: #dee059;
+  --cardbtn: #588157;
+  --footerbg: #1d2914;
+
+
 }
 
 .full-height {
   min-height: calc(100vh - 70px - 150px)
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+a:hover {
+  text-decoration: none;
 }

@@ -10,7 +10,7 @@ class ArchitectureDesign < ApplicationRecord
   accepts_nested_attributes_for :architecture_design_items
 
   before_save do
-    self.architecture_design_items = self.architecture_design_items.filter {|p| p.name.present?}
+    self.architecture_design_items = self.architecture_design_items.filter {|p| p.name}
   end
 
   def image_upload_filetype

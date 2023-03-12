@@ -9,9 +9,9 @@ class HomeController < ApplicationController
   end
 
   def development_and_repairments
-    @house_repairments = HouseRepairment.all
+    @house_repairments = HouseRepairment.all.order(:price)
     @house_repairment_categories = HouseRepairmentCategory.all
-    @house_developments = HouseDevelopment.all
+    @house_developments = HouseDevelopment.all.order(:price)
     @house_development_categories = HouseDevelopmentCategory.all
     render :template => "home/development_and_repairment/index"
   end

@@ -1,0 +1,50 @@
+<%= form_with(model: user_offer, html: {class: 'user'}) do |form| %>
+  <% if user_offer.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(user_offer.errors.count, "error") %> prohibited this user_offer from being saved:</h2>
+
+      <ul>
+        <% user_offer.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="text-center">
+    <h1 class="h4 text-gray-900 mb-4"><strong> Apa Impianmu?</strong></h1>
+    <p>Ingin desain, renovasi, atau bangun rumah? <br>
+    Isi pertanyaan berikut, kamu dapat berkonsultasi secara gratis dengan kami</p>
+  </div>
+  <hr>
+  <br>
+  <%= render 'flash_message'%>
+  <br>
+
+  <div class="form-group">
+    <%= form.text_field :name, autofocus: true, class: "form-control form-control-user", placeholder: "Nama Kamu?"%>
+  </div>
+  
+  <div class="form-group">
+    <%= form.email_field :email, autofocus: true, autocomplete: "email", class: "form-control form-control-user", placeholder: "Email Kamu?"%>
+  </div>
+  
+  <div class="form-group">
+    <%= form.number_field :whatsapp_number, autofocus: true, class: "form-control form-control-user", placeholder: "Nomor Whatsapp Kamu?"%>
+  </div>
+  
+  <div class="form-group">
+    <%= form.text_field :user_request, autofocus: true, class: "form-control form-control-user", placeholder: "Apa Keinginanmu?"%>
+  </div>
+  <br>
+  <div class="row">
+    <div class="col-md-6">
+      <%= link_to "Batal", root_path, class: "btn btn-light btn-user btn-block"%>
+    </div>
+    <div class="col-md-6">
+      <div class="actions">
+        <%= form.submit "Submit", class: "btn btn-primary btn-user btn-block" %>
+      </div>
+    </div>
+  </div>
+<% end %>

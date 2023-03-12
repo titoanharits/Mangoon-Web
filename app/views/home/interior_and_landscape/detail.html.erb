@@ -15,7 +15,7 @@
                 <%= image_tag image.representation(resize_to_limit: [300, 300]), {class: "img img-fluid mx-auto img-secondary"} %>
               </div>
             </div>
-            <%= render "home/service_solution/interior_and_landscape/image_modal", image: image, modal_id: "product-image-#{image.id}" %>
+            <%= render "home/interior_and_landscape/image_modal", image: image, modal_id: "product-image-#{image.id}" %>
           <% end %>
         </div>
       </div>
@@ -26,9 +26,9 @@
 
         <% if @interior_and_landscape.rab_image.attached? %>
           <div class="mb-3">
-            <span class="text-primary cursor-pointer" data-toggle="modal" data-target="#rab-image">RAB</span>
+            <span class="text-primary cursor-pointer" data-toggle="modal" data-target="#rab-image">Detail Rancangan</span>
           </div>
-          <%= render "home/service_solution/interior_and_landscape/image_modal", image: @interior_and_landscape.rab_image, modal_id: "rab-image" %>
+          <%= render "home/interior_and_landscape/image_modal", image: @interior_and_landscape.rab_image, modal_id: "rab-image" %>
         <% end %>
 
         <h5 class="">

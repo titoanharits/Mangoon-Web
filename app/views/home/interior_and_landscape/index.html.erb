@@ -1,18 +1,26 @@
-<div class="container py-5 full-height">
-  <h1 style="color: #296cc7;">Interior & Landscape</h1>
+<div class="banner d-flex justify-content-center">
+  <%= image_tag "Interior Landscape.jpg"%>
+
+  <div class="container d-flex align-items-center">
+    <div class="banner-text">
+      <h3>INTERIOR</h3>
+      <h1>LANDSCAPE</h1>
+    </div>
+  </div>
+</div>
+<div class="container full-height">
   <p class="mt-5">
     Ruang lingkup pekerjaan yang dilayani antara lain, konsep desain, gambar
     arsitek baik berupa gambar kerja, gambar IMB, gambar 3 dimensi, bahkan
     sampai perencanaan anggaran biaya bangunan.
   </p>
 
-
   <% @interior_and_landscape_categories.each do |c| %>
     <div class="item">
       <h2 class="mb-4"><%= c.name %></h2>
       <div class="row">
         <% c.interior_and_landscapes.each do |item| %>
-          <%= render "home/service_solution/interior_and_landscape/item", item: item %>
+          <%= render "home/interior_and_landscape/item", item: item %>
         <% end %>
       </div>
     </div>
@@ -26,6 +34,60 @@
 </script>
 
 <style>
+ .banner {
+    z-index: -1;
+    background-color: var(--color4);
+    min-height: 200px;
+    width: 100vw;
+  }
+
+  .banner img {
+    position: absolute;
+    z-index: 0;
+    width: 100vw;
+    object-fit: cover;
+    min-height: 200px;
+
+  }
+
+  .banner .container{
+    z-index: 1;
+    position: flex;
+  }
+
+  .banner-text {
+    color: var(--color6);
+  }
+
+  .banner-text h1 {
+    font-weight: 900;
+    font-size: 50px;
+  }
+  
+  .banner-text h3 {
+    margin-bottom: -5px;
+    font-weight: 900;
+    font-size: 30px;
+  }
+
+  .banner-text p{
+    font-size: 20px;
+  }
+
+  @media (min-width: 768px) {
+    .banner-text h1 {
+      font-size: 69px;
+    }
+    
+    .banner-text h3 {
+      font-size: 45px;
+    }
+
+    .banner-text p{
+      font-size: 20px;
+    }
+  }
+
   .item {
     margin: 4em 0;
   }

@@ -10,7 +10,7 @@ class HouseDevelopment < ApplicationRecord
 	accepts_nested_attributes_for :house_development_items
 
 	before_save do
-	self.house_development_items = self.house_development_items.filter {|p| p.name.present?}
+	self.house_development_items = self.house_development_items.filter {|p| p.name}
 	end
 
 	def image_upload_filetype

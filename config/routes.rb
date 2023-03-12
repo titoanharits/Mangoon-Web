@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  resources :user_offers
+  resources :banners
   constraints subdomain: "admin" do
     devise_for :users
 
@@ -29,6 +31,7 @@ Rails.application.routes.draw do
   
   get '/fence_and_canopies', to: 'home#fence_and_canopies', as: 'home_fence_and_canopies'
   get '/fence_and_canopies/:id', to: 'home#fence_and_canopy_details', as: 'home_fence_and_canopy'
+  get '/whatsapp', to: 'home#whatsapp'
 
   root to: "home#index"
 end

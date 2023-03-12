@@ -1,44 +1,104 @@
-<div class="col-6 col-lg-4 p-4 text-center">
-  <div class="shadow rounded-xl py-4">
-    <div class="font-weight-bold">
-      <h3>
-        <%= house_development.name %>
-      </h3>
-      <h5>
-        <%= number_to_currency(
-          house_development.price,
-          locale: :id,
-          unit: "Rp ",
-          precision: 0,
-          delimiter: "."
-        ) %>/m²
-      </h5>
+<div class="col-12 col-lg-4 p-4">
+  <div class="card-bg card-dev rounded-xl d-flex flex-column justify-content-between">
+    <div class="div" style="margin: 20px;">
+      <div class="package-name">
+        <h4>
+          <strong><%= house_development.name %></strong>
+        </h4>
+
+        <h1 class="price-text">
+          <%= number_to_currency(
+            house_development.price,
+            locale: :id,
+            unit: "Rp ",
+            precision: 0,
+            delimiter: "."
+          ) %>
+        </h1> 
+        <h5 style="display: inline-block">/m²</h5>
+      </div>
+      
+      <p class="pt-3 desc-text"><%#= house_development.description%></p>
+      
+      <p class="category-text"> Apa Saja Yang didapat?</p>
+
+      <div class="row">
+        <% categories.each do |c| %>
+          <% if house_development.items_by_category(c.id).present? %>
+            <div class="col-12 col-lg-12 my-2">
+              <div class="category-text">
+              <i class="fa fa-check mr-2" style="color: var(--color9);" aria-hidden="true"></i>  <%= c.name %>
+              </div>
+              <ul>
+              <% house_development.items_by_category(c.id).each do |item| %>
+                <li><%= item %></li>
+              <% end %>
+              </ul>
+            </div>
+          <% end %>
+        <% end %>
+      </div>
     </div>
 
-    <% categories.each do |c| %>
-      <div class="my-4">
-        <div class="font-weight-bold">
-          <%= c.name %>
-        </div>
-
-        <% house_development.items_by_category(c.id).each do |item| %>
-          <div><%= item %></div>
-        <% end %>
+    <%= link_to whatsapp_path(phone: "85336404078", message: "#{house_development.try(:whatsapp_messages)}"), target: "_blank" do %>
+      <div class="d-flex p-3 justify-content-center align-items-center feature-button cursor-pointer">
+        Pesan Sekarang
       </div>
     <% end %>
 
-    <div class="mx-3">
-      <%= link_to(whatsapp_path(phone: "85336404078", message: "#{house_development.try(:whatsapp_messages)}"), target: "_blank") do %>
-        <button class="btn btn-primary w-100">
-          Pesan Sekarang
-        </button>
-      <% end %>
-    </div>
   </div>
 </div>
 
 <style>
   .rounded-xl {
-    border-radius: 8px
+    border-radius: 15px
   }
+
+  .card-bg {
+      background-color: #ffffff;
+  }
+
+  .package-name {
+    color: var(--blacktext);
+  }
+
+  .desc-text {
+    font-weight: 400;
+    color: #adadad;
+  }
+
+  .price-text {
+    font-weight: 900;
+    color: var(--navbar);
+    display: inline-block;
+  }
+
+  .category-text {
+    font-weight: 700;
+    color: var(--blacktext);
+  }
+
+  .feature-button {
+    background-color: var(--color10);
+    border-radius: 0px 0px 15px 15px;
+    color: white;
+  }
+
+  .feature-button:hover {
+    background-color: var(--bgweb);
+    border-radius: 0px 0px 15px 15px;
+    color: white;
+  }
+
+  .btn-order {
+    background-color: var(--color6);
+    color: white;
+  }
+
+  .btn-order:hover {
+    background-color: var(--color10);
+    color: white;
+  }
+
 </style>
+

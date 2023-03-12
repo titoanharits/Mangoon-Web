@@ -1,0 +1,2 @@
+class UserOffer < ApplicationRecord
+end

@@ -1,0 +1,51 @@
+<!-- Page Heading -->
+<div class="card mb-2">
+  <div class="card-body">
+    <h1 class="h3 mb-2 text-primary"><b>Banner</b></h1>
+    <p>Menu ini digunakan untuk Banner pada halaman depan</p>
+  </div>
+</div>
+
+<div class="card shadow mb-4">
+  <div class="card-header py-3">
+    <% if !@banners.present? %>
+    <div class="d-flex justify-content-between align-items-center">
+        <span class="text-primary font-weight-bold d-flex align-items-center ">Data Banner</span>
+        <%= link_to 'Tambah Banner', new_banner_path, class: 'btn btn-success float-right' %>
+    </div>
+    <% else %>
+      <%= link_to edit_banner_url(@banners.first), class: "btn btn-primary float-right" do %>
+        <i class="fas fa-edit"></i> Edit
+      <% end %> 
+    <% end %>
+  </div>
+
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-bordered" id="banner_table" width="100%" cellspacing="0">
+          <thead>
+            <tr>
+              <th>Gambar Banner</th>
+            </tr>
+        </thead>
+        <tbody>
+          <% @banners.each do |a| %>
+            <tr>
+              <td> 
+                <% if a.image.representable? %>
+                  <%= image_tag a.image.representation(resize_to_limit: [250, 250]) %>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  $(document).ready(function() {
+    $('#banner_table').DataTable();
+  });
+</script>
