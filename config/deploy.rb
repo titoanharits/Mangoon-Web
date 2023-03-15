@@ -1,23 +1,23 @@
 # config valid for current version and patch releases of Capistrano
 lock "~> 3.17.1"
 
-set :application, "abm-web"
-set :repo_url, "git@gitlab.com:titoanharits/abm-web.git"
+set :application, "mangoon-web"
+set :repo_url, "git@gitlab.com:titoanharits/mangoon-web.git"
 
 set :rbenv_type, :user
 set :rbenv_ruby, '3.1.2'
 
 set :nvm_type, :user # or :system, depends on your nvm setup
-set :nvm_node, 'v16.19.0'
+set :nvm_node, 'v16.19.1'
 set :nvm_map_bins, %w{node npm yarn rake}
 
-set :branch, "nicofz"
+set :branch, "master"
 
 # Default branch is :master
 # ask :branch, `git rev-parse --abbrev-ref HEAD`.chomp
 
 # Default deploy_to directory is /var/www/my_app_name
-set :deploy_to, "/var/www/abm-web"
+set :deploy_to, "/var/www/mangoon-web"
 
 # Default value for :format is :airbrussh.
 # set :format, :airbrussh
