@@ -478,16 +478,6 @@
     console.log(e.data('slide'))
   }
 
-  $(window).on("scroll", function() {
-    if($(window).scrollTop()) {
-      $('nav').addClass('navcolor');
-    }
-
-    else {
-      $('nav').removeClass('navcolor');
-    }
-  })
-
   $('#header-banner').css({"filter": "blur(<%= Banner.first&.blur ? Banner.first.blur_percent : 0 %>px) brightness(<%= Banner.first&.darker ? Banner.first.darker_percent : 100 %>%)"});
   
 </script>
