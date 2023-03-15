@@ -488,6 +488,6 @@
     }
   })
 
-  $('#header-banner').css({"filter": "blur(<%= Banner.first.blur ? Banner.first.blur_percent : 0 %>px) brightness(<%= Banner.first.darker ? Banner.first.darker_percent : 100 %>%)"});
+  $('#header-banner').css({"filter": "blur(<%= Banner.first&.blur ? Banner.first.blur_percent : 0 %>px) brightness(<%= Banner.first&.darker ? Banner.first.darker_percent : 100 %>%)"});
   
 </script>
