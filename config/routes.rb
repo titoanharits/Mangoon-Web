@@ -23,7 +23,7 @@ Rails.application.routes.draw do
   get '/architecture_designs', to: 'home#architecture_designs', as: 'home_architecture_designs'
 
   get '/interior_and_landscapes', to: 'home#interior_and_landscapes', as: 'home_interior_and_landscapes'
-  get '/interior_and_landscape/:id', to: 'home#interior_and_landscape_details', as: 'home_interior_and_landscape'
+  get '/interior_and_landscapes/:id', to: 'home#interior_and_landscape_details', as: 'home_interior_and_landscape'
   
   get '/development_and_repairments', to: 'home#development_and_repairments', as: 'home_development_and_repairments'
 

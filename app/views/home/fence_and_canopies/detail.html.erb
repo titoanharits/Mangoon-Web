@@ -1,35 +1,145 @@
-<div class="container mt-5 mb-5">
-  <h1>Pembuatan Pagar & Kanopi</h1>
+<div class="container py-5 full-height">
 
-  <section>
-    <div class="row">
-      <div class="col-12 col-lg-6 my-2">
-        <%#= image_tag "product.png", {class: "img img-fluid w-100"} %>
+  <section class="detail-product">
+    <div class="row m-0">
+      <div class="col-12 col-lg-6 p-0">
         <%= image_tag(
-          @fence_and_canopy.images.first&.representation(resize_to_limit: [1000, 1000]) || "no_photo.png", 
-          {class: "img w-100 mx-auto d-block"}
+          @fence_and_canopy.images.first&.representation(resize_to_limit: [800, 800]) || "no_photo.png", 
+          { class: "img img-fluid w-100 img-primary" }
         ) %>
       </div>
-      <div class="col-12 col-lg-6 my-2">
-        <h3 class="font-weight-bold"><%= @fence_and_canopy.name %></h3>
-        <p><%= @fence_and_canopy.description %></p>
-        <h5>
-          <%= number_to_currency(@fence_and_canopy.price, locale: :id, unit: "Rp ", precision: 0, delimiter: ".") %>/m²
-        </h5>
-        <%= link_to(whatsapp_path(phone: "85336404078", message: "#{@fence_and_canopy.try(:whatsapp_messages)}"), target: "_blank") do %>
-          <button class="btn btn-lg btn-success my-3">
-            <i class="fab fa-whatsapp"></i>
-            Chat lewat WhatsApp
-          </button>
-        <% end %>
+      
+      <div class="col-12 col-lg-6 p-5 d-flex flex-column justify-content-between">
+        <div>
+          <h3 class="font-weight-bold text-dark"><%= @fence_and_canopy.name %></h3>
+          <p><%= @fence_and_canopy.description %></p> 
+
+          <div class="price">
+            <%= number_to_currency(@fence_and_canopy.price, locale: :id, unit: "Rp ", precision: 0, delimiter: ".") %>
+          </div>
+        </div>
+
+        <div>
+          <div class="btn-container">
+            <%= link_to(whatsapp_path(phone: "85336404078", message: "#{@fence_and_canopy.try(:whatsapp_messages)}"), target: "_blank") do %>
+              <button class="btn btn-pesan-sekarang">
+                PESAN SEKARANG
+              </button>
+            <% end %>
+          </div>
+
+          <div class="row">
+            <% @fence_and_canopy.images.each do |image| %>
+              <div class="col-3 p-2">
+                <div class="cursor-pointer" data-toggle="modal" data-target="#product-image-<%= image.id %>" >
+                  <%= image_tag image.representation(resize_to_limit: [300, 300]), {class: "img img-fluid mx-auto img-secondary"} %>
+                </div>
+              </div>
+              <%= render "home/interior_and_landscape/image_modal", image: image, modal_id: "product-image-#{image.id}" %>
+            <% end %>
+          </div>
+        </div>
       </div>
+    </div>
+  </section>
+
+  <section class="mungkin d-none d-lg-block">
+    <h3 class="mb-3">Mungking kamu tertarik?</h3>
+    <div class="card-container">
+      <% CanopyAndFence.where.not(id: @fence_and_canopy.id).each do |i| %>
+        <%= link_to(i, class: "text-decoration-none") do %>
+          <div class="card" style="width: 18rem; height: 25em;">
+            <%= image_tag i.images.first&.representation(resize_to_limit: [300, 300]), {class: "card-img-top"} %>
+            <div class="card-body">
+              <h5 class="card-title mb-1"><%= i.name %></h5>
+              <div class="card-text price mb-3">
+                <h4>
+                  <%= number_to_currency(i.price, locale: :id, unit: "Rp ", precision: 0, delimiter: ".") %>
+                </h4>
+              </div>
+              <div class="card-text">
+                <p class="text-wrap text-truncate" style="height: 85px;">
+                  <%= i.description %>
+                </p>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      <% end %>
     </div>
   </section>
 </div>
 
 <style>
-  img {
-    height: 350px;
+  .img-primary {
+    height: 450px;
     object-fit: cover;
+    border-radius: 15px 15px 0 0;
+  }
+
+  .img-secondary {
+    height: 100px;
+    object-fit: cover;
+  }
+
+  .detail-product {
+    border-radius: 15px;
+    box-shadow: 0px 0px 30px 0px rgba(0,0,0,0.29);
+    color: var(--color6);
+  }
+
+  .price {
+    font-size: 2em;
+    font-weight: 600;
+    color: var(--navbar)
+  }
+
+  .btn-container {
+    display: flex;
+    margin: 1em 0;
+  }
+
+  .btn-detail-rancangan {
+    color: var(--color6);
+    border: 2px solid;
+    padding: .5em 1em;
+  }
+
+  .btn-detail-rancangan:hover {
+    color: var(--color6);
+    border: 2px solid;
+  }
+
+  .btn-pesan-sekarang {
+    color: white;
+    background-color: var(--color6);
+    padding: .5em 1em;
+  }
+
+  .btn-pesan-sekarang:hover {
+    color: white;
+    background-color: var(--color6);
+  }
+
+  @media (min-width: 992px) {
+    .img-primary {
+      border-radius: 15px 0 0 15px;
+    }
+  }
+
+  .mungkin {
+    margin: 5em 0;
+  }
+
+  .mungkin h3 {
+    color: var(--color6);
+    font-weight: bold;
+  }
+
+  .card-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2em 1em;
+    color: var(--color6);
   }
 </style>

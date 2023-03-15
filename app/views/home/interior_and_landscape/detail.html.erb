@@ -1,58 +1,152 @@
-<div class="container mt-5 mb-5">
-  <h1>Interior & Landscape</h1>
+<div class="container py-5 full-height">
 
-  <section>
-    <div class="row">
-      <div class="col-12 col-lg-6 my-2">
+  <section class="detail-product">
+    <div class="row m-0">
+      <div class="col-12 col-lg-6 p-0">
         <%= image_tag(
-          @interior_and_landscape.images.first&.representation(resize_to_limit: [500, 500]) || "no_photo.png", 
-          {class: "img img-fluid w-100 img-primary"}
+          @interior_and_landscape.images.first&.representation(resize_to_limit: [800, 800]) || "no_photo.png", 
+          { class: "img img-fluid w-100 img-primary" }
         ) %>
-        <div class="row">
-          <% @interior_and_landscape.images.each do |image| %>
-            <div class="col-3 p-2">
-              <div class="cursor-pointer" data-toggle="modal" data-target="#product-image-<%= image.id %>" >
-                <%= image_tag image.representation(resize_to_limit: [300, 300]), {class: "img img-fluid mx-auto img-secondary"} %>
-              </div>
-            </div>
-            <%= render "home/interior_and_landscape/image_modal", image: image, modal_id: "product-image-#{image.id}" %>
-          <% end %>
-        </div>
       </div>
       
-      <div class="col-12 col-lg-6 my-2">
-        <h3 class="font-weight-bold"><%= @interior_and_landscape.name %></h3>
-        <p><%= @interior_and_landscape.description %></p>
+      <div class="col-12 col-lg-6 p-5 d-flex flex-column justify-content-between">
+        <div>
+          <h3 class="font-weight-bold text-dark"><%= @interior_and_landscape.name %></h3>
+          <p><%= @interior_and_landscape.description %></p> 
 
-        <% if @interior_and_landscape.rab_image.attached? %>
-          <div class="mb-3">
-            <span class="text-primary cursor-pointer" data-toggle="modal" data-target="#rab-image">Detail Rancangan</span>
+          <div class="price">
+            <%= number_to_currency(@interior_and_landscape.price, locale: :id, unit: "Rp ", precision: 0, delimiter: ".") %>
           </div>
-          <%= render "home/interior_and_landscape/image_modal", image: @interior_and_landscape.rab_image, modal_id: "rab-image" %>
-        <% end %>
+        </div>
 
-        <h5 class="">
-          <%= number_to_currency(@interior_and_landscape.price, locale: :id, unit: "Rp ", precision: 0, delimiter: ".") %>
-        </h5>
-        <%= link_to(whatsapp_path(phone: "85336404078", message: "#{@interior_and_landscape.try(:whatsapp_messages)}"), target: "_blank") do %>
-          <button class="btn btn-lg btn-success my-3">
-            <i class="fab fa-whatsapp"></i>
-            Chat lewat WhatsApp
-          </button>
-        <% end %>
+        <div>
+          <div class="btn-container">
+            <% if @interior_and_landscape.rab_image.attached? %>
+              <button class="btn mr-3 btn-detail-rancangan" data-toggle="modal" data-target="#rab-image">
+                DETAIL RANCANGAN
+              </button>
+              <%= render "home/interior_and_landscape/image_modal", image: @interior_and_landscape.rab_image, modal_id: "rab-image" %>
+            <% end %>
+
+            <%= link_to(whatsapp_path(phone: "85336404078", message: "#{@interior_and_landscape.try(:whatsapp_messages)}"), target: "_blank") do %>
+              <button class="btn btn-pesan-sekarang">
+                PESAN SEKARANG
+              </button>
+            <% end %>
+          </div>
+
+          <div class="row">
+            <% @interior_and_landscape.images.each do |image| %>
+              <div class="col-3 p-2">
+                <div class="cursor-pointer" data-toggle="modal" data-target="#product-image-<%= image.id %>" >
+                  <%= image_tag image.representation(resize_to_limit: [300, 300]), {class: "img img-fluid mx-auto img-secondary"} %>
+                </div>
+              </div>
+              <%= render "home/interior_and_landscape/image_modal", image: image, modal_id: "product-image-#{image.id}" %>
+            <% end %>
+          </div>
+        </div>
       </div>
+    </div>
+  </section>
+
+  <section class="mungkin d-none d-lg-block">
+    <h3 class="mb-3">Mungking kamu tertarik?</h3>
+    <div class="card-container">
+      <% InteriorAndLandscape.where.not(id: @interior_and_landscape.id).each do |i| %>
+        <%= link_to(i, class: "text-decoration-none") do %>
+          <div class="card" style="width: 18rem; height: 25em;">
+            <%= image_tag i.images.first&.representation(resize_to_limit: [300, 300]), {class: "card-img-top"} %>
+            <div class="card-body">
+              <h5 class="card-title mb-1"><%= i.name %></h5>
+              <div class="card-text price mb-3">
+                <h4>
+                  <%= number_to_currency(i.price, locale: :id, unit: "Rp ", precision: 0, delimiter: ".") %>
+                </h4>
+              </div>
+              <div class="card-text">
+                <p class="text-wrap text-truncate" style="height: 85px;">
+                  <%= i.description %>
+                </p>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      <% end %>
     </div>
   </section>
 </div>
 
 <style>
   .img-primary {
-    height: 350px;
+    height: 450px;
     object-fit: cover;
+    border-radius: 15px 15px 0 0;
   }
 
   .img-secondary {
-    height: 80px;
+    height: 100px;
     object-fit: cover;
+  }
+
+  .detail-product {
+    border-radius: 15px;
+    box-shadow: 0px 0px 30px 0px rgba(0,0,0,0.29);
+    color: var(--color6);
+  }
+
+  .price {
+    font-size: 2em;
+    font-weight: 600;
+    color: var(--navbar)
+  }
+
+  .btn-container {
+    display: flex;
+    margin: 1em 0;
+  }
+
+  .btn-detail-rancangan {
+    color: var(--color6);
+    border: 2px solid;
+    padding: .5em 1em;
+  }
+
+  .btn-detail-rancangan:hover {
+    color: var(--color6);
+    border: 2px solid;
+  }
+
+  .btn-pesan-sekarang {
+    color: white;
+    background-color: var(--color6);
+    padding: .5em 1em;
+  }
+
+  .btn-pesan-sekarang:hover {
+    color: white;
+    background-color: var(--color6);
+  }
+
+  @media (min-width: 992px) {
+    .img-primary {
+      border-radius: 15px 0 0 15px;
+    }
+  }
+
+  .mungkin {
+    margin: 5em 0;
+  }
+
+  .mungkin h3 {
+    color: var(--color6);
+    font-weight: bold;
+  }
+
+  .card-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2em 1em;
+    color: var(--color6);
   }
 </style>
