@@ -5,6 +5,7 @@ require "capistrano/setup"
 require "capistrano/deploy"
 
 require "capistrano/rails"
+require 'capistrano/rails/db'
 require "capistrano/passenger"
 require "capistrano/rbenv"
 require "capistrano/nvm"
