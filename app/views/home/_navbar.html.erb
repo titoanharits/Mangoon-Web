@@ -32,24 +32,10 @@
   }
 
   .navbar {
+    background-color: var(--navbar);
     height: 70px;
     transition: 0.5s;
     padding: 0;
   }
-
-  nav.navcolor{
-    background-color: var(--navbar);
-  }
 </style>
 
-<script>
-  $(window).on("scroll", function() {
-    if($(window).scrollTop()) {
-      $('nav').addClass('navcolor');
-    }
-
-    else {
-      $('nav').removeClass('navcolor');
-    }
-  })
-</script>
