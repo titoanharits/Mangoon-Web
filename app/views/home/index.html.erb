@@ -4,9 +4,30 @@
   <% end %>
 
   <div class="container d-flex align-items-center">
-    <div class="banner-text">
+    <div class="banner-text d-none d-md-inline-block">
+      <h3>MANGOON.ID</h3>
+      <h1 class="static-text">Wujudkan</h1>
+      <ul class="dynamic-text">
+        <li class="item-text"><h1>Rumah</h1></li>
+        <li class="item-text"><h1>Dapur</h1></li>
+        <li class="item-text"><h1>Kamar</h1></li>
+        <li class="item-text"><h1>Taman</h1></li>
+        <li class="item-text"><h1>Ruang Keluarga</h1></li>
+      </ul>
+      <br>
+      <h1 class="static-text">Impian Kamu!</h1>
+      <!-- <h1>Alvin Bhakti <br> Mandiri</h1>
+      <p>Solusi hunian untuk gaya hidup anda </p>
+      <br> -->
 
-      <h3 style="color: var(--navbar)"">MANGOON.ID</h3>
+      <br>
+      <br>
+
+      <%#= link_to "Dapatkan Penawaran Terbaik", new_user_offer_path, class: "btn btn-primary btn-lg" %>
+    </div>
+
+    <div class="banner-text-mobile d-inline-block d-md-none">
+      <h3>MANGOON.ID</h3>
       <h1 class="static-text">Wujudkan</h1>
       <ul class="dynamic-text">
         <li class="item-text"><h1>Rumah</h1></li>
@@ -29,139 +50,8 @@
   </div>
 </div>
 
-<section class="content1 d-none d-lg-flex justify-content-center">
-  <%= image_tag "architecture_design.jpg", id: "menu_img" %>
-  <div class="container">
-    <div class="top text-white">
-      <div class="left d-flex align-items-center justify-content-center">
-        <div>
-          <div id="menu_title" class="title">Desain Arsitektur</div>
-          <span id="menu_text">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quasi ut sed maiores totam</span>
-        </div>
-      </div>
-      <div class="d-flex align-items-center">
-        <i class="fas fa-angle-left fa-2x mr-3 cursor-pointer" onclick="slideMenu(320)"></i>
-      </div>
-      <div class="right d-flex align-items-center ">
-        <div class="menu-container">
-          <%= link_to home_architecture_designs_path, class: "text-decoration-none text-white" do %>
-            <div class="item" title="Desain Arsitektur" imgUrl="<%= image_path "architecture_design.jpg"%>">
-              <%= image_tag "architecture_design.jpg"%>
-              <h1>Desain Arsitektur</h1>
-            </div>
-          <% end %>
-
-          <%= link_to home_interior_and_landscapes_path, class: "text-decoration-none text-white" do %>
-            <div class="item" title="Interior & Landscape" imgUrl="<%= image_path "interior_landscape.jpg"%>">
-              <%= image_tag "interior_landscape.jpg" %>
-              <h1>Interior & Landscape</h1>
-            </div>
-          <% end %>
-
-          <%= link_to home_servis_tukang_path, class: "text-decoration-none text-white" do %>
-            <div class="item" title="Service Tukang" imgUrl="<%= image_path "tukang.jpg"%>">
-              <%= image_tag "tukang.jpg" %>
-              <h1>Service Tukang</h1>
-            </div>
-          <% end %>
-
-          <%= link_to home_development_and_repairments_path, class: "text-decoration-none text-white" do %>
-            <div class="item" title="Bangun & Renovasi" imgUrl="<%= image_path "bangun_renovasi.jpg"%>">
-              <%= image_tag "bangun_renovasi.jpg" %>
-              <h1>Bangun & Renovasi</h1>
-            </div>
-          <% end %>
-
-          <%= link_to home_fence_and_canopies_path, class: "text-decoration-none text-white" do %>
-            <div class="item" title="Pagar & Kanopi" imgUrl="<%= image_path "fence.jpg"%>">
-              <%= image_tag "fence.jpg" %>
-              <h1>Pagar & Kanopi</h1>
-            </div>
-          <% end %>
-        </div>
-      </div>
-      <div class="d-flex align-items-center">
-        <i class="fas fa-angle-right fa-2x ml-3 cursor-pointer" onclick="slideMenu(-320)"></i>
-      </div>
-      
-    </div>
-    <div class="bottom d-flex align-items-center justify-content-center text-white">
-      <h3>Beritahu kami kebutuhan anda</h3>
-    </div>
-  </div>
-</section>
-
-<section class="content1-mobile d-lg-none">
-  <%= link_to home_architecture_designs_path do %>
-    <div class="item-mobile">
-      <%= image_tag "architecture_design.jpg"%>
-      <div>
-        <h1>
-          Desain Arsitektur
-        </h1>
-        <p>
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestias incidunt quia delectus tempora mollitia saepe!
-        </p>
-      </div>
-    </div>
-  <% end %>
-
-  <%= link_to home_interior_and_landscapes_path do %>
-    <div class="item-mobile">
-      <%= image_tag "interior_landscape.jpg"%>
-      <div>
-        <h1>
-          Interior & Lanscape
-        </h1>
-        <p>
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestias incidunt quia delectus tempora mollitia saepe!
-        </p>
-      </div>
-    </div>
-  <% end %>
-
-  <%= link_to home_servis_tukang_path do %>
-    <div class="item-mobile">
-      <%= image_tag "tukang.jpg"%>
-      <div>
-        <h1>
-          Servis Tukang
-        </h1>
-        <p>
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestias incidunt quia delectus tempora mollitia saepe!
-        </p>
-      </div>
-    </div>
-  <% end %>
-  
-  <%= link_to home_development_and_repairments_path do %>
-    <div class="item-mobile">
-      <%= image_tag "bangun_renovasi.jpg"%>
-      <div>
-        <h1>
-          Bangun & Renovasi
-        </h1>
-        <p>
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestias incidunt quia delectus tempora mollitia saepe!
-        </p>
-      </div>
-    </div>
-  <% end %>
-
-  <%= link_to home_fence_and_canopies_path do %>
-    <div class="item-mobile">
-      <%= image_tag "fence.jpg"%>
-      <div>
-        <h1>
-          Pagar & Kanopi
-        </h1>
-        <p>
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestias incidunt quia delectus tempora mollitia saepe!
-        </p>
-      </div>
-    </div>
-  <% end %>
-</section>
+<%= render "content1" %>
+<%= render "content1_mobile" %>
 
 <section class="content2">
   <div class="one">
@@ -202,17 +92,33 @@
     background-color: var(--navbar);
   }
 
+/* Banner css*/
+  .banner .container{
+    height: calc(100vh - 70px);
+    position: flex;
+
+  }
+
+  .banner-text, .banner-text-mobile {
+    color: #ffffff;
+  }
+
+  .banner-text h1{
+    font-family: 'BannerFont';
+    font-size: 69px;
+  }
+
   /* Scrolling Text */
-  .dynamic-text,
-  .static-text {
+  .banner-text .dynamic-text,
+  .banner-text .static-text {
     display: inline-block;
   }
 
-  .static-text{
+  .banner-text .static-text{
     margin-right: -25px;
   }
 
-  .dynamic-text{
+  .banner-text .dynamic-text{
     list-style: none;
     position: absolute;
     overflow: hidden;
@@ -220,7 +126,7 @@
     color: var(--navbar);
   }
 
-  .item-text {
+  .banner-text .item-text {
     position: relative;
     top: 0;
     animation: move 8s infinite 2s;
@@ -245,27 +151,57 @@
       top: -356px;
     }
   }
-/* end of scrolling text */
 
-/* Banner css*/
-  .banner .container{
-    height: calc(100vh - 70px);
-    position: flex;
+  /* mobile */
 
-  }
-
-  .container .banner-text{
-    color: #ffffff;
-  }
-
-  .banner-text h1{
+  .banner-text-mobile h1{
     font-family: 'BannerFont';
-    font-size: 69px;
+    font-size: 25px;
   }
 
-  .banner-text p{
-    font-family: 'Quicksand', sans-serif;
-    font-size: 20px;
+  /* Scrolling Text */
+  .banner-text-mobile .dynamic-text,
+  .banner-text-mobile .static-text {
+    display: inline-block;
+  }
+
+  .banner-text-mobile .static-text{
+    margin-right: -25px;
+  }
+
+  .banner-text-mobile .dynamic-text{
+    list-style: none;
+    position: absolute;
+    overflow: hidden;
+    height:30px;
+    color: var(--navbar);
+    font-size: 10px;
+  }
+
+  .banner-text-mobile .item-text {
+    position: relative;
+    top: 0;
+    animation: move-mobile 8s infinite 2s;
+    opacity: 1;
+    transition: opacity 0.5s ease, transform 0.5s ease; 
+  }
+
+  @keyframes move-mobile {
+    0% {
+      top: 0px; 
+    }
+    20% {
+      top: -36px;
+    }
+    40% {
+      top: -74px;
+    }
+    60% {
+      top: -112px;
+    }
+    80% {
+      top: -150px;
+    }
   }
 
   .card {
@@ -305,81 +241,6 @@
 
   section.banner {
     height: 900px;
-  }
-
-  section.content1 {
-    height: 900px;
-  }
-
-  section.content1>img {
-    width: 100%;
-    /* width: 1905px; */
-    height: 900px;
-    position: absolute;
-    z-index: -1;
-    object-fit: cover;
-    filter: brightness(40%);
-  }
-
-  section.content1 .top {
-    overflow: hidden;
-    height: 800px;
-    display: flex;
-  }
-
-  section.content1 .bottom {
-  }
-
-  section.content1 .left {
-    margin-right: 3em;
-  }
-  
-  section.content1 .left .title {
-    font-size: 3em;
-    line-height: 1em;
-  }
-
-  section.content1 .right {
-    overflow: hidden;
-  }
-
-  section .menu-container {
-    display: flex;
-    /* justify-content: space-between; */
-    position: relative;
-    left: 0px;
-    gap: 2em;
-    transition: transform .5s;
-  }
-
-  .menu-container .item {
-    border-radius: 15px;
-    position: relative;
-    top: 0em;
-    width: 300px;
-    height: 600px;
-    background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.5));
-  }
-
-  .menu-container .item:hover {
-    cursor: pointer;
-    top: -1em;
-    transition: all 100ms ease;
-  }
-
-  .menu-container .item h1 {
-    margin: 0 .5em;
-    position: relative;
-    top: -3em;
-  }
-
-  .menu-container .item img {
-    border-radius: 15px;
-    position: relative;
-    width: 300px;
-    height: 600px;
-    object-fit: cover;
-    z-index: -1;
   }
 
   section.content2 {
@@ -428,9 +289,6 @@
     font-size: 2.5em;
     font-weight: bold;
   }
-
-  .content1-mobile {
-  }
   
   .item-mobile {
     color: #fff;
@@ -461,44 +319,5 @@
 </style>
 
 <script>
-
-  $(window).on("scroll", function() {
-    if($(window).scrollTop()) {
-      $('nav').addClass('navcolor');
-    }
-
-    else {
-      $('nav').removeClass('navcolor');
-    }
-  })
-
-  $("section .menu-container .item").on("mouseenter", function (e) {
-    document.getElementById("menu_img").src = e.currentTarget.getAttribute("imgUrl")
-
-    $("#menu_title").text(e.currentTarget.getAttribute("title"))
-  })
-
-  function slideMenu(amount) {
-    e = $(".menu-container")
-    slide = (e.data("slide") || 0) + amount
-
-    if (slide < -900) {
-      slide = -900
-    }
-
-    if (slide > 0) {
-      slide = 0
-    }
-    
-    e.css({
-      transform: `translateX(${slide}px)`
-    })
-
-    e.data('slide', slide)
-
-    console.log(e.data('slide'))
-  }
-
   $('#header-banner').css({"filter": "blur(<%= Banner.first&.blur ? Banner.first.blur_percent : 0 %>px) brightness(<%= Banner.first&.darker ? Banner.first.darker_percent : 100 %>%)"});
-  
 </script>
