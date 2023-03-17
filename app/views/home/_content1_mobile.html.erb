@@ -4,7 +4,7 @@
   <div class="container">
     <div class="top text-white">
       <div class="d-flex align-items-center">
-        <i class="fas fa-angle-left fa-2x mr-3 cursor-pointer" onclick="slideMenuMobile(329)"></i>
+        <i class="fas fa-angle-left fa-2x mr-3 cursor-pointer" onclick="slideMenuMobile(278)"></i>
       </div>
       <div class="right d-flex align-items-center">
         <div class="menu-container-mobile">
@@ -45,7 +45,7 @@
         </div>
       </div>
       <div class="d-flex align-items-center">
-        <i class="fas fa-angle-right fa-2x ml-3 cursor-pointer" onclick="slideMenuMobile(-329)"></i>
+        <i class="fas fa-angle-right fa-2x ml-3 cursor-pointer" onclick="slideMenuMobile(-278)"></i>
       </div>
       
     </div>
@@ -55,15 +55,16 @@
   </div>
 </section>
 
+<% console %>
 <style>
   section.content1-mobile {
-    height: 900px;
+    height: 700px;
   }
 
   section.content1-mobile>img {
     width: 100%;
     /* width: 1905px; */
-    height: 900px;
+    height: 700px;
     position: absolute;
     z-index: -1;
     object-fit: cover;
@@ -72,14 +73,14 @@
 
   section.content1-mobile .top {
     overflow: hidden;
-    height: 800px;
+    height: 600px;
     display: flex;
     justify-content: center;
   }
 
   section.content1-mobile .right {
     overflow: hidden;
-    width: 300px;
+    width: 250px;
   }
 
   .left .title {
@@ -99,8 +100,8 @@
     border-radius: 15px;
     position: relative;
     top: 0em;
-    width: 300px;
-    height: 600px;
+    width: 250px;
+    height: 500px;
     background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.5));
   }
 
@@ -119,8 +120,8 @@
   .menu-container-mobile .item img {
     border-radius: 15px;
     position: relative;
-    width: 300px;
-    height: 600px;
+    width: 250px;
+    height: 500px;
     object-fit: cover;
     z-index: -1;
   }
@@ -135,8 +136,8 @@
     e = $(".menu-container-mobile")
     slide = (e.data("slide") || 0) + amount
 
-    if (slide < -1316) {
-      slide = -1316
+    if (slide < -1112) {
+      slide = -1112
     }
 
     if (slide > 0) {
