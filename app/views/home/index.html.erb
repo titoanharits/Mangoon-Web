@@ -243,7 +243,7 @@
     height: 900px;
   }
 
-  section.content2 {
+  .content2 {
     /* width: 100%; */
     height: 900px;
     display: flex;
@@ -280,6 +280,14 @@
   .content2 .three {
     background: #514528;
     color: #ddcaa2;
+  }
+
+  @media (max-width: 767px) {
+    .content2 {
+      display: flex;
+      flex-direction: column;
+      height: 800px;
+    }
   }
 
   .content3 {
