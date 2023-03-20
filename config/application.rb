@@ -14,6 +14,7 @@ module AbmWeb
 
     config.assets.paths << Rails.root.join('app', 'assets', 'fonts')
     config.assets.precompile << /\.(?:svg|eot|woff|woff2|ttf)$/
+    config.assets.enabled = true
 
     # Configuration for the application, engines, and railties goes here.
     #
@@ -22,7 +23,5 @@ module AbmWeb
     #
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
-    config.assets.paths << Rails.root.join("app", "assets", "fonts")
-    config.assets.enabled = true
   end
 end
