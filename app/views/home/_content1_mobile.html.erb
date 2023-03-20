@@ -1,0 +1,154 @@
+
+<section class="content1-mobile d-flex d-lg-none justify-content-center">
+  <%= image_tag "architecture_design.jpg", id: "menu_img_mobile" %>
+  <div class="container">
+    <div class="top text-white">
+      <div class="d-flex align-items-center">
+        <i class="fas fa-angle-left fa-2x mr-3 cursor-pointer" onclick="slideMenuMobile(278)"></i>
+      </div>
+      <div class="right d-flex align-items-center">
+        <div class="menu-container-mobile">
+          <%= link_to home_architecture_designs_path, class: "text-decoration-none text-white" do %>
+            <div class="item" title="Desain Arsitektur" imgUrl="<%= image_path "architecture_design.jpg"%>">
+              <%= image_tag "architecture_design.jpg"%>
+              <h1>Desain Arsitektur</h1>
+            </div>
+          <% end %>
+
+          <%= link_to home_interior_and_landscapes_path, class: "text-decoration-none text-white" do %>
+            <div class="item" title="Interior & Landscape" imgUrl="<%= image_path "interior_landscape.jpg"%>">
+              <%= image_tag "interior_landscape.jpg" %>
+              <h1>Interior & Landscape</h1>
+            </div>
+          <% end %>
+
+          <%= link_to home_servis_tukang_path, class: "text-decoration-none text-white" do %>
+            <div class="item" title="Service Tukang" imgUrl="<%= image_path "tukang.jpg"%>">
+              <%= image_tag "tukang.jpg" %>
+              <h1>Service Tukang</h1>
+            </div>
+          <% end %>
+
+          <%= link_to home_development_and_repairments_path, class: "text-decoration-none text-white" do %>
+            <div class="item" title="Bangun & Renovasi" imgUrl="<%= image_path "bangun_renovasi.jpg"%>">
+              <%= image_tag "bangun_renovasi.jpg" %>
+              <h1>Bangun & Renovasi</h1>
+            </div>
+          <% end %>
+
+          <%= link_to home_fence_and_canopies_path, class: "text-decoration-none text-white" do %>
+            <div class="item" title="Pagar & Kanopi" imgUrl="<%= image_path "fence.jpg"%>">
+              <%= image_tag "fence.jpg" %>
+              <h1>Pagar & Kanopi</h1>
+            </div>
+          <% end %>
+        </div>
+      </div>
+      <div class="d-flex align-items-center">
+        <i class="fas fa-angle-right fa-2x ml-3 cursor-pointer" onclick="slideMenuMobile(-278)"></i>
+      </div>
+      
+    </div>
+    <div class="bottom d-flex align-items-center justify-content-center text-white">
+      <h3>Beritahu kami kebutuhan anda</h3>
+    </div>
+  </div>
+</section>
+
+<style>
+  section.content1-mobile {
+    height: 700px;
+  }
+
+  section.content1-mobile>img {
+    width: 100%;
+    /* width: 1905px; */
+    height: 700px;
+    position: absolute;
+    z-index: -1;
+    object-fit: cover;
+    filter: brightness(40%);
+  }
+
+  section.content1-mobile .top {
+    overflow: hidden;
+    height: 600px;
+    display: flex;
+    justify-content: center;
+  }
+
+  section.content1-mobile .right {
+    overflow: hidden;
+    width: 250px;
+  }
+
+  .left .title {
+    margin: 1em 0;
+  }
+
+  section .menu-container-mobile {
+    display: flex;
+    /* justify-content: space-between; */
+    position: relative;
+    left: 0px;
+    gap: 2em;
+    transition: transform .5s;
+  }
+
+  .menu-container-mobile .item {
+    border-radius: 15px;
+    position: relative;
+    top: 0em;
+    width: 250px;
+    height: 500px;
+    background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.5));
+  }
+
+  .menu-container-mobile .item:hover {
+    cursor: pointer;
+    top: -1em;
+    transition: all 100ms ease;
+  }
+
+  .menu-container-mobile .item h1 {
+    margin: 0 .5em;
+    position: relative;
+    top: -3em;
+  }
+
+  .menu-container-mobile .item img {
+    border-radius: 15px;
+    position: relative;
+    width: 250px;
+    height: 500px;
+    object-fit: cover;
+    z-index: -1;
+  }
+</style>
+
+<script>
+  $("section .menu-container-mobile .item").on("mouseenter", function (e) {
+    document.getElementById("menu_img_mobile").src = e.currentTarget.getAttribute("imgUrl")
+  })
+
+  function slideMenuMobile(amount) {
+    e = $(".menu-container-mobile")
+    slide = (e.data("slide") || 0) + amount
+
+    if (slide < -1112) {
+      slide = -1112
+    }
+
+    if (slide > 0) {
+      slide = 0
+    }
+    
+    e.css({
+      transform: `translateX(${slide}px)`
+    })
+
+    e.data('slide', slide)
+
+    console.log(e.data('slide'))
+  }
+</script>

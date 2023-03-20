@@ -38,4 +38,5 @@ yarn-debug.log*
 # Ignore application configuration
 /config/application.yml
 
+/config/credentials
 /config/credentials/development.key
