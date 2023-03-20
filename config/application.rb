@@ -13,7 +13,6 @@ module AbmWeb
     config.i18n.default_locale = :id
 
     config.assets.paths << Rails.root.join('app', 'assets', 'fonts')
-    config.assets.precompile << /\.(?:svg|eot|woff|woff2|ttf)$/
     config.assets.enabled = true
 
     # Configuration for the application, engines, and railties goes here.
