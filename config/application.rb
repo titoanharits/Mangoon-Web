@@ -12,9 +12,6 @@ module AbmWeb
     config.load_defaults 6.1
     config.i18n.default_locale = :id
 
-    config.assets.paths << Rails.root.join('app', 'assets', 'fonts')
-    config.assets.enabled = true
-
     # Configuration for the application, engines, and railties goes here.
     #
     # These settings can be overridden in specific environments using the files
