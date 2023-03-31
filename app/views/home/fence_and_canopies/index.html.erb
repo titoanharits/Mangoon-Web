@@ -1,30 +1,99 @@
-<div class="container py-5 full-height">
-  <h1 style="color: #296cc7;">Pembuatan Pagar & Kanopi</h1>
+<div class="banner d-flex justify-content-center">
+  <%= image_tag "Interior Landscape.jpg"%>
+
+  <div class="container d-flex align-items-center">
+    <div class="banner-text">
+      <h3>FENCE</h3>
+      <h1>CANOPY</h1>
+    </div>
+  </div>
+</div>
+<div class="container full-height">
   <p class="mt-5">
     Ruang lingkup pekerjaan yang dilayani antara lain, konsep desain, gambar
     arsitek baik berupa gambar kerja, gambar IMB, gambar 3 dimensi, bahkan
     sampai perencanaan anggaran biaya bangunan.
   </p>
 
-  <section>
-    <div>
-      <h2 class="">Pagar</h2>
+  <% @canopy_and_fence_categories.each do |c| %>
+    <div class="item">
+      <h2 class="category-title mb-2"><%= c.name == "Pagar" ? "Fence Product" : "Canopy Product" %></h2>
       <div class="row">
-        <% CanopyAndFence.fences.each do |item| %>
+        <% c.canopy_and_fences.each do |item| %>
           <%= render "home/fence_and_canopies/item", item: item %>
         <% end %>
       </div>
     </div>
-  </section>
-
-  <section>
-    <div>
-      <h2 class="">Kanopi</h2>
-      <div class="row">
-        <% CanopyAndFence.canopies.each do |item| %>
-          <%= render "home/fence_and_canopies/item", item: item %>
-        <% end %>
-      </div>
-    </div>
-  </section>
+  <% end %>
 </div>
+
+<script>
+  function onItemClick(id) {
+    window.location.href = `<%= home_fence_and_canopy_path(id: "") %>${id}`
+  }
+</script>
+
+<style>
+ .banner {
+    z-index: -1;
+    background-color: var(--color4);
+    min-height: 200px;
+    width: 100%;
+  }
+
+  .banner img {
+    position: absolute;
+    z-index: 0;
+    width: 100%;
+    object-fit: cover;
+    min-height: 200px;
+
+  }
+
+  .banner .container{
+    z-index: 1;
+    position: flex;
+  }
+
+  .banner-text {
+    color: var(--color6);
+  }
+
+  .banner-text h1 {
+    font-weight: 900;
+    font-size: 50px;
+  }
+  
+  .banner-text h3 {
+    margin-bottom: -5px;
+    font-weight: 900;
+    font-size: 30px;
+  }
+
+  .banner-text p{
+    font-size: 20px;
+  }
+
+  .category-title {
+    font-weight: 700;
+    color: var(--color6)
+  }
+
+  @media (min-width: 768px) {
+    .banner-text h1 {
+      font-size: 69px;
+    }
+    
+    .banner-text h3 {
+      font-size: 45px;
+    }
+
+    .banner-text p{
+      font-size: 20px;
+    }
+  }
+
+  .item {
+    margin: 4em 0;
+  }
+</style>
