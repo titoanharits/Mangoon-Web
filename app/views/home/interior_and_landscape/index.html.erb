@@ -17,7 +17,7 @@
 
   <% @interior_and_landscape_categories.each do |c| %>
     <div class="item">
-      <h2 class="mb-4"><%= c.name %></h2>
+      <h2 class="category-title mb-2"><%= c.name == "Interior" ? "Interior Product" : "Landscape Product" %></h2>
       <div class="row">
         <% c.interior_and_landscapes.each do |item| %>
           <%= render "home/interior_and_landscape/item", item: item %>
@@ -72,6 +72,11 @@
 
   .banner-text p{
     font-size: 20px;
+  }
+
+  .category-title {
+    font-weight: 700;
+    color: var(--color6)
   }
 
   @media (min-width: 768px) {

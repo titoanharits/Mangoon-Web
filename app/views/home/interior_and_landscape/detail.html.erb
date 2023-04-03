@@ -11,11 +11,13 @@
       
       <div class="col-12 col-lg-6 p-5 d-flex flex-column justify-content-between">
         <div>
-          <h3 class="font-weight-bold text-dark"><%= @interior_and_landscape.name %></h3>
+          <h3 class="font-weight-bold"><%= @interior_and_landscape.name %></h3>
           <p><%= @interior_and_landscape.description %></p> 
 
           <div class="price">
+            <h2>
             <%= number_to_currency(@interior_and_landscape.price, locale: :id, unit: "Rp ", precision: 0, delimiter: ".") %>
+            </h2>
           </div>
         </div>
 
@@ -51,7 +53,7 @@
   </section>
 
   <section class="mungkin d-none d-lg-block">
-    <h3 class="mb-3">Mungking kamu tertarik?</h3>
+    <h3 class="mb-3">Mungkin kamu tertarik?</h3>
     <div class="card-container">
       <% InteriorAndLandscape.where.not(id: @interior_and_landscape.id).each do |i| %>
         <%= link_to(i, class: "text-decoration-none") do %>
@@ -93,12 +95,19 @@
     border-radius: 15px;
     box-shadow: 0px 0px 30px 0px rgba(0,0,0,0.29);
     color: var(--color6);
+    background-color: white;
   }
 
   .price {
-    font-size: 2em;
-    font-weight: 600;
-    color: var(--navbar)
+    color: var(--navbar);
+  }
+
+  .price h4 {
+    font-weight: 900;
+  }
+  
+  .price h2 {
+    font-weight: 900;
   }
 
   .btn-container {
@@ -108,13 +117,15 @@
 
   .btn-detail-rancangan {
     color: var(--color6);
-    border: 2px solid;
+    border: 2.5px solid;
     padding: .5em 1em;
+    box-sizing: border-box;
   }
 
   .btn-detail-rancangan:hover {
-    color: var(--color6);
-    border: 2px solid;
+    color: white;
+    background-color: var(--color6);
+    border: 2.5px solid var(--color6);
   }
 
   .btn-pesan-sekarang {
@@ -125,7 +136,7 @@
 
   .btn-pesan-sekarang:hover {
     color: white;
-    background-color: var(--color6);
+    background-color: var(--navbar);
   }
 
   @media (min-width: 992px) {
@@ -150,8 +161,18 @@
     color: var(--color6);
   }
 
+  .card {
+    border: none;
+    border-radius: 15px;
+  }
+
   .card-img-top {
+    border-radius: 15px 15px 0 0;
     object-fit: cover;
     height: 45%;
+  }
+
+  .card-title {
+    font-weight: 700;
   }
 </style>

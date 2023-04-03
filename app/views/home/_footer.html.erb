@@ -4,18 +4,18 @@
       <div class="my-3 px-3 col-6 col-md-3">
         <div>Phone</div>
         <div class="font-weight-bold">
-          <span>085336404078</span>
+          <span>0852 3622 2236</span>
           <span><i class="fab fa-whatsapp"></i></span>
         </div>
         <div class="font-weight-bold">
-          <span>085336404078</span>
+          <span>0852 3622 2236</span>
           <span><i class="fas fa-phone"></i></span>
         </div>
       </div>
       <div class="my-3 px-3 col-6 col-md-3">
         <div>Address</div>
         <div class="font-weight-bold">
-          Jl. DR. Soebandi No. 62 Kreongan Atas,
+          Jalan Merpati - Cangkring,
           Jember Lor, Patrang
           Jember - Jawa Timur
         </div>
@@ -26,19 +26,22 @@
       </div>
       <div class="my-3 px-3 col-6 col-md-3">
         <div>Social</div>
-        <div class="d-flex justify-content-start">
-          <span class="mr-2">
-            <i class="fab fa-facebook-square fa-2x"></i>
+        <div class="d-flex justify-content-start mt-2">
+          <%= link_to "https://instagram.com/pt_alvinbhaktimandiri", class: "social-icon", target: :_blank do %>
+            <span class="mr-3">
+              <i class="fab fa-instagram fa-2x"></i>
+            </span>
+          <% end %>
+          <%= link_to "https://youtube.com/@ptalvinbhaktimandiri8250", class: "social-icon", target: :_blank do %>
+          <span class="mr-3">
+            <i class="fab fa-youtube fa-2x"></i>
           </span>
-          <span class="mr-2">
-            <i class="fab fa-instagram-square fa-2x"></i>
+          <% end %>
+          <%= link_to "https://www.tiktok.com/@asadreamlandjember", class: "social-icon", target: :_blank do %>
+          <span class="mr-3">
+            <i class="fab fa-tiktok fa-2x"></i>
           </span>
-          <span class="mr-2">
-            <i class="fab fa-youtube-square fa-2x"></i>
-          </span>
-          <span class="mr-2">
-            <i class="fab fa-linkedin fa-2x"></i>
-          </span>
+          <% end %>
         </div>
       </div>
     </div>
@@ -49,5 +52,13 @@
   .footer {
     background-color: var(--footerbg);
     font-size: .9em;
+  }
+
+  .social-icon {
+    color: white;
+  }
+
+  .social-icon:hover {
+    color: var(--navbar);
   }
 </style>

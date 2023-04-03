@@ -39,14 +39,17 @@ class CanopyAndFencesController < ApplicationController
 
   # PATCH/PUT /canopy_and_fences/1 or /canopy_and_fences/1.json
   def update
-    respond_to do |format|
-      if @canopy_and_fence.update(canopy_and_fence_params)
-        format.html { redirect_to canopy_and_fence_url(@canopy_and_fence), notice: "Data produk layanan Interior dan Desain berhasil diupdate." }
-        format.json { render :show, status: :ok, location: @canopy_and_fence }
-      else
-        format.html { render :edit, status: :unprocessable_entity }
-        format.json { render json: @canopy_and_fence.errors, status: :unprocessable_entity }
+    begin
+      ActiveRecord::Base.transaction do
+        if @canopy_and_fence.update!(interior_and_landscape_params)
+          redirect_to interior_and_landscapes_path, notice: 'Data berhasil diperbarui.'
+        end
       end
+    rescue => e
+      @method = "PUT"
+      @canopy_and_fence_categories = CanopyAndFenceCategory.all
+      flash.now[:error] = e.to_s
+      render :edit
     end
   end
 

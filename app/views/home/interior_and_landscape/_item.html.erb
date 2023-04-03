@@ -1,5 +1,5 @@
 <div class="col-12 col-lg-4 p-3 mb-3">
-  <div class="cursor-pointer rounded shadow-sm" onclick="onItemClick(<%= item.id %>)">
+  <div class="cursor-pointer rounded shadow-lg" onclick="onItemClick(<%= item.id %>)">
     <div class="img-container">
       <%= image_tag(
         item.images.first ? item.images.first.representation(resize_to_limit: [500, 500]) : "no_photo.png",
@@ -7,9 +7,9 @@
       ) %>
     </div>
     <div class="p-3">
-      <h4 class="font-weight-bold"><%= item.name %></h4>
+      <h4 class="item-title"><%= item.name %></h4>
       <div class="description"><%= item.description %></div>
-      <h5 class="text-primary mt-3">
+      <h4 class="price mt-5">
         <%= number_to_currency(
           item.price,
           locale: :id,
@@ -23,6 +23,27 @@
 </div>
 
 <style>
+
+  .item-title {
+    font-weight: 700;
+    color: var(--color6)
+  }
+
+  .rounded {
+    border-radius: 15px !important;
+    background-color: white;
+  }
+
+  .price {
+    font-weight: 900;
+    color: var(--navbar);
+  }
+  
+  .rounded-top {
+    border-radius: 15px !important;
+    
+  }
+
   .description {
     height: 6em;
     overflow: hidden;
