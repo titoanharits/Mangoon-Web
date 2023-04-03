@@ -23,6 +23,16 @@ class HomeController < ApplicationController
 
   def interior_and_landscape_details
     @interior_and_landscape = InteriorAndLandscape.find(params[:id])
+    @breadcrumb = [
+      {
+        name: 'Interior & Landscape',
+        url: home_interior_and_landscapes_path
+      },
+      {
+        name: 'Details',
+        url: nil
+      }
+    ]
     render :template => "home/interior_and_landscape/detail"
   end
 
@@ -33,6 +43,16 @@ class HomeController < ApplicationController
 
   def fence_and_canopy_details
     @fence_and_canopy = CanopyAndFence.find(params[:id])
+    @breadcrumb = [
+      {
+        name: 'Pagar & Kanopi',
+        url: home_fence_and_canopies_path
+      },
+      {
+        name: 'Details',
+        url: nil
+      }
+    ]
     render :template => "home/fence_and_canopies/detail"
   end
 

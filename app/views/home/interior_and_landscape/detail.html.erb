@@ -1,4 +1,8 @@
-<div class="container py-5 full-height">
+<div class="container full-height">
+
+  <div class="py-4">
+    <%= render 'home/breadcrumb' %>
+  </div>
 
   <section class="detail-product">
     <div class="row m-0">
@@ -58,7 +62,7 @@
       <% InteriorAndLandscape.where.not(id: @interior_and_landscape.id).each do |i| %>
         <%= link_to(i, class: "text-decoration-none") do %>
           <div class="card" style="width: 18rem; height: 25em;">
-            <%= image_tag i.images.first&.representation(resize_to_limit: [500, 500]), {class: "card-img-top"} %>
+            <%= image_tag i.images.first ? i.images.first.representation(resize_to_limit: [300, 300]) : 'no_photo.png', {class: "card-img-top"} %>
             <div class="card-body">
               <h5 class="card-title mb-1"><%= i.name %></h5>
               <div class="card-text price mb-3">

@@ -1,0 +1,25 @@
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item">
+      <%= link_to "Home", root_path %>
+    </li>
+    <% @breadcrumb.each do |item| %>
+      <li class="breadcrumb-item <%= !item[:url] ? 'active' : '' %>">
+        <%= item[:url] ? link_to(item[:name], item[:url]) : item[:name] %>
+      </li>
+    <% end %>
+  </ol>
+</nav>
+
+<style>
+  .breadcrumb {
+    background-color: var(--color8);
+  }
+
+  .breadcrumb-item {
+    color: var(--color6)
+  }
+
+  .breadcrumb-item.active {
+  }
+</style>
