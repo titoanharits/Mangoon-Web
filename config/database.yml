@@ -20,6 +20,9 @@ default: &default
 
 development:
   <<: *default
+  # run EDITOR="code --wait" rails credentials:edit --environment development
+  # to generate credential file
+  # https://guides.rubyonrails.org/security.html#custom-credentials
   database: mangoon_development
 
 # Warning: The database defined as "test" will be erased and
