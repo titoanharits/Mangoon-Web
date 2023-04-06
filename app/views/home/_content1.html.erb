@@ -1,58 +1,58 @@
-<section class="content1 d-none d-lg-flex justify-content-center">
+<section class="content1 d-flex justify-content-center">
   <%= image_tag "architecture_design.jpg", id: "menu_img" %>
   <div class="container">
     <div class="top text-white">
-      <div class="left d-flex align-items-center justify-content-center">
-        <div>
+      <div class="row">
+        <div class="col-4 d-none d-lg-flex flex-column justify-content-center">
           <div id="menu_title" class="title">Desain Arsitektur</div>
           <span id="menu_text">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quasi ut sed maiores totam</span>
         </div>
-      </div>
-      <div class="d-flex align-items-center">
-        <i class="fas fa-angle-left fa-2x mr-3 cursor-pointer" onclick="slideMenu(320)"></i>
-      </div>
-      <div class="right d-flex align-items-center ">
-        <div class="menu-container">
-          <%= link_to home_architecture_designs_path, class: "text-decoration-none text-white" do %>
-            <div class="item" title="Desain Arsitektur" imgUrl="<%= image_path "architecture_design.jpg"%>">
-              <%= image_tag "architecture_design.jpg"%>
-              <h1>Desain Arsitektur</h1>
+        <div class="col-1 d-none d-lg-flex"></div>
+        <div class="col-12 col-lg-7 d-flex flex-column justify-content-center">
+          <div class="carousel">
+            <div class="carousel-cell" title="Desain Arsitektur" imgUrl="<%= image_path "architecture_design.jpg"%>">
+              <%= link_to home_architecture_designs_path, class: "text-decoration-none text-white" do %>
+                <%= image_tag "architecture_design.jpg", class: "carousel-img" %>
+                <div class="carousel-cell-title">
+                  <h1>Desain Arsitektur</h1>
+                </div>
+              <% end %>
             </div>
-          <% end %>
-
-          <%= link_to home_interior_and_landscapes_path, class: "text-decoration-none text-white" do %>
-            <div class="item" title="Interior & Landscape" imgUrl="<%= image_path "interior_landscape.jpg"%>">
-              <%= image_tag "interior_landscape.jpg" %>
-              <h1>Interior & Landscape</h1>
+            <div class="carousel-cell" title="Interior & Landscape" imgUrl="<%= image_path "interior_landscape.jpg"%>">
+              <%= link_to home_interior_and_landscapes_path, class: "text-decoration-none text-white" do %>
+                <%= image_tag "interior_landscape.jpg", class: "carousel-img" %>
+                <div class="carousel-cell-title">
+                  <h1>Interior & Landscape</h1>
+                </div>
+              <% end %>
             </div>
-          <% end %>
-
-          <%= link_to home_servis_tukang_path, class: "text-decoration-none text-white" do %>
-            <div class="item" title="Service Tukang" imgUrl="<%= image_path "tukang.jpg"%>">
-              <%= image_tag "tukang.jpg" %>
-              <h1>Service Tukang</h1>
+            <div class="carousel-cell" title="Service Tukang" imgUrl="<%= image_path "tukang.jpg"%>">
+              <%= link_to home_servis_tukang_path, class: "text-decoration-none text-white" do %>
+                <%= image_tag "tukang.jpg", class: "carousel-img" %>
+                <div class="carousel-cell-title">
+                  <h1>Service Tukang</h1>
+                </div>
+              <% end %>
             </div>
-          <% end %>
-
-          <%= link_to home_development_and_repairments_path, class: "text-decoration-none text-white" do %>
-            <div class="item" title="Bangun & Renovasi" imgUrl="<%= image_path "bangun_renovasi.jpg"%>">
-              <%= image_tag "bangun_renovasi.jpg" %>
-              <h1>Bangun & Renovasi</h1>
+            <div class="carousel-cell" title="Bangun & Renovasi" imgUrl="<%= image_path "bangun_renovasi.jpg"%>">
+              <%= link_to home_development_and_repairments_path, class: "text-decoration-none text-white" do %>
+                <%= image_tag "bangun_renovasi.jpg", class: "carousel-img" %>
+                <div class="carousel-cell-title">
+                  <h1>Bangun & Renovasi</h1>
+                </div>
+              <% end %>
             </div>
-          <% end %>
-
-          <%= link_to home_fence_and_canopies_path, class: "text-decoration-none text-white" do %>
-            <div class="item" title="Pagar & Kanopi" imgUrl="<%= image_path "fence.jpg"%>">
-              <%= image_tag "fence.jpg" %>
-              <h1>Pagar & Kanopi</h1>
+            <div class="carousel-cell" title="Pagar & Kanopi" imgUrl="<%= image_path "fence.jpg"%>">
+              <%= link_to home_fence_and_canopies_path, class: "text-decoration-none text-white" do %>
+                <%= image_tag "fence.jpg", class: "carousel-img" %>
+                <div class="carousel-cell-title">
+                  <h1>Pagar & Kanopi</h1>
+                </div>
+              <% end %>
             </div>
-          <% end %>
+          </div>
         </div>
       </div>
-      <div class="d-flex align-items-center">
-        <i class="fas fa-angle-right fa-2x ml-3 cursor-pointer" onclick="slideMenu(-320)"></i>
-      </div>
-      
     </div>
     <div class="bottom d-flex align-items-center justify-content-center text-white">
       <h3>Beritahu kami kebutuhan anda</h3>
@@ -75,67 +75,83 @@
     filter: brightness(40%);
   }
 
-  section.content1 .top {
-    overflow: hidden;
+  .top .row {
     height: 800px;
-    display: flex;
-  }
-
-  section.content1 .bottom {
-  }
-
-  section.content1 .left {
-    margin-right: 3em;
   }
   
-  section.content1 .left .title {
+  section.content1 .title {
     font-size: 3em;
     line-height: 1em;
+    margin-bottom: 20px;
   }
-
-  section.content1 .right {
-    overflow: hidden;
-  }
-
-  section .menu-container {
-    display: flex;
-    /* justify-content: space-between; */
-    position: relative;
-    left: 0px;
-    gap: 2em;
-    transition: transform .5s;
-  }
-
-  .menu-container .item {
-    border-radius: 15px;
-    position: relative;
-    top: 0em;
-    width: 300px;
-    height: 600px;
-    background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.5));
-  }
-
-  .menu-container .item:hover {
-    cursor: pointer;
-    top: -1em;
-    transition: all 100ms ease;
-  }
-
-  .menu-container .item h1 {
-    margin: 0 .5em;
-    position: relative;
-    top: -3em;
-  }
-
-  .menu-container .item img {
-    border-radius: 15px;
-    position: relative;
-    width: 300px;
+  
+  .carousel-img {
+    width: 100%;
     height: 600px;
     object-fit: cover;
-    z-index: -1;
+    filter: brightness(50%);
+    border-radius: 5px;
+  }
+
+  .carousel-cell {
+    position: absolute;
+    margin: 0 10px;
+    width: 100%;
+    height: 600px;
+    border-radius: 5px;
+  }
+  
+  @media only screen and (min-width: 992px) {
+    .carousel-cell {
+      width: 60%;
+    }
+  }
+
+  .carousel-cell-title {
+    display: flex;
+    align-items: flex-end;
+    margin: 0 2em;
+    height: 20%;
+    position: relative;
+    top: -10em;
+  }
+  
+  /* no circle */
+  .flickity-button {
+    background: transparent;
+  }
+
+  .flickity-button:hover {
+    background: transparent;
+  }
+
+  .flickity-button:focus {
+    background: rgba(0,0,0,.3);
+    box-shadow: 0 0 0 0;
+  }
+
+  /* big previous & next buttons */
+  .flickity-prev-next-button {
+    width: 50px;
+    height: 50px;
+  }
+
+  /* icon color */
+  .flickity-button-icon {
+    fill: white;
+  }
+
+  .flickity-button-icon:hover {
+    fill: #cccccc;
+  }
+
+  /* hide disabled button */
+  .flickity-button:disabled {
+    display: none;
   }
 </style>
+
+<%= javascript_pack_tag "home" %>
 
 <script>
   $(window).on("scroll", function() {
@@ -148,30 +164,15 @@
     }
   })
 
-  $("section .menu-container .item").on("mouseenter", function (e) {
+  $(".carousel-cell").on("mouseenter", function (e) {
     document.getElementById("menu_img").src = e.currentTarget.getAttribute("imgUrl")
 
     $("#menu_title").text(e.currentTarget.getAttribute("title"))
   })
-
-  function slideMenu(amount) {
-    e = $(".menu-container")
-    slide = (e.data("slide") || 0) + amount
-
-    if (slide < -900) {
-      slide = -900
-    }
-
-    if (slide > 0) {
-      slide = 0
-    }
-    
-    e.css({
-      transform: `translateX(${slide}px)`
-    })
-
-    e.data('slide', slide)
-
-    console.log(e.data('slide'))
-  }
+  
+  $('.carousel').flickity({
+    // options
+    wrapAround: true,
+    pageDots: false
+  });
 </script>
