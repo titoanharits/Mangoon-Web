@@ -18,6 +18,7 @@ Rails.application.routes.draw do
     resources :house_repairment_items
     resources :house_repairment_categories
     resources :house_repairments
+    resources :carousels
   end
 
   get '/architecture_designs', to: 'home#architecture_designs', as: 'home_architecture_designs'

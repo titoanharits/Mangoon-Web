@@ -25,6 +25,13 @@
     <% end %>
   </li>
 
+  <li class="nav-item <%="active" if controller_name == "carousels" %>">
+    <%= link_to carousels_path, class: "nav-link" do %>
+      <i class="fa fa-image"></i>
+      <span>Carousel</span>
+    <% end %>
+  </li>
+
 
   <!-- Divider -->
   <hr class="sidebar-divider">

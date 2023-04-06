@@ -1,0 +1,43 @@
+<!-- Page Heading -->
+<div class="card mb-2">
+  <div class="card-body">
+    <h1 class="h3 mb-2 text-primary"><b>Carousel</b></h1>
+    <p>Menu ini digunakan untuk mengelola data carousel</p>
+  </div>
+</div>
+
+<div class="card shadow mb-4">
+  <div class="card-header py-3">
+    <div class="d-flex justify-content-between align-items-center">
+      <span class="text-primary font-weight-bold d-flex align-items-center ">Data Carousel</span>
+      <%= link_to 'Tambah Carousel', new_carousel_path, class: 'btn btn-success float-right' %>
+    </div>
+  </div>
+
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-bordered" id="carousel_table" width="100%" cellspacing="0">
+        <thead>
+          <tr>
+            <th>Nama</th>
+            <th>Gambar Carousel</th>
+            <th style="width: 15%">Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @carousels.each do |a| %>
+            <tr>
+              <td><%= a.name %></td>
+              <td> 
+                <% if a.image.representable? %>
+                  <%= image_tag a.image.representation(resize_to_limit: [250, 250]) %>
+                <% end %>
+              </td>
+              <td></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
