@@ -15,7 +15,9 @@ import '@ttskch/select2-bootstrap4-theme/dist/select2-bootstrap4.min.css';
 
 $(document).ready(function() {
   $('select').select2({
-    theme: "bootstrap4"
+    theme: "bootstrap4",
+    width: "style",
+    minimumResultsForSearch: 20,
   });
 });
 //jquery easing
