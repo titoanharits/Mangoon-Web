@@ -33,7 +33,14 @@
                   <%= image_tag a.image.representation(resize_to_limit: [250, 250]) %>
                 <% end %>
               </td>
-              <td></td>
+              <td>
+                <%= link_to edit_carousel_url(a), class: "btn btn-primary btn-sm" do %>
+                  <i class="fas fa-edit"></i> Edit
+                <% end %> 
+                <%= link_to carousel_url(a), method: :delete, data: { confirm: "Are You Sure>" }, class: "btn btn-danger btn-sm" do  %>
+                  <i class="fas fa-trash"></i> Hapus
+                <% end %>
+              </td>
             </tr>
           <% end %>
         </tbody>

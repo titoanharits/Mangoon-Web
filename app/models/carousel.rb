@@ -1,6 +1,7 @@
 class Carousel < ApplicationRecord
 	has_one_attached :image
 	validates :name, presence: true, uniqueness: true
+  validates :image, presence: true
 
 	validate :image_upload_filetype
   
@@ -24,11 +25,5 @@ class Carousel < ApplicationRecord
       "Banugn & Renovasi",
       "Pagar & Kanopi"
     ]
-  end
-
-  private
-
-  def check_name
-    errors.add(:base, "Carousel has already present for that name.")
   end
 end

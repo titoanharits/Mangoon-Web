@@ -148,6 +148,7 @@ id:
     format: "%{attribute} %{message}"
 
     messages:
+      taken: "sudah digunakan"
       model_invalid: "Validasi gagal: %{errors}"
       inclusion: "tidak termasuk dalam daftar"
       exclusion: "telah dipesan"
