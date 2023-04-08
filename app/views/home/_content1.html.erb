@@ -4,52 +4,22 @@
     <div class="top text-white">
       <div class="row">
         <div class="col-4 d-none d-lg-flex flex-column justify-content-center">
-          <div id="menu_title" class="title">Desain Arsitektur</div>
+          <div id="menu_title" class="title"><%= Carousel.first&.name %></div>
           <span id="menu_text">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quasi ut sed maiores totam</span>
         </div>
         <div class="col-1 d-none d-lg-flex"></div>
         <div class="col-12 col-lg-7 d-flex flex-column justify-content-center">
           <div class="carousel">
-            <div class="carousel-cell" title="Desain Arsitektur" imgUrl="<%= image_path "architecture_design.jpg"%>">
-              <%= link_to home_architecture_designs_path, class: "text-decoration-none text-white" do %>
-                <%= image_tag "architecture_design.jpg", class: "carousel-img" %>
-                <div class="carousel-cell-title">
-                  <h1>Desain Arsitektur</h1>
-                </div>
-              <% end %>
-            </div>
-            <div class="carousel-cell" title="Interior & Landscape" imgUrl="<%= image_path "interior_landscape.jpg"%>">
-              <%= link_to home_interior_and_landscapes_path, class: "text-decoration-none text-white" do %>
-                <%= image_tag "interior_landscape.jpg", class: "carousel-img" %>
-                <div class="carousel-cell-title">
-                  <h1>Interior & Landscape</h1>
-                </div>
-              <% end %>
-            </div>
-            <div class="carousel-cell" title="Service Tukang" imgUrl="<%= image_path "tukang.jpg"%>">
-              <%= link_to home_servis_tukang_path, class: "text-decoration-none text-white" do %>
-                <%= image_tag "tukang.jpg", class: "carousel-img" %>
-                <div class="carousel-cell-title">
-                  <h1>Service Tukang</h1>
-                </div>
-              <% end %>
-            </div>
-            <div class="carousel-cell" title="Bangun & Renovasi" imgUrl="<%= image_path "bangun_renovasi.jpg"%>">
-              <%= link_to home_development_and_repairments_path, class: "text-decoration-none text-white" do %>
-                <%= image_tag "bangun_renovasi.jpg", class: "carousel-img" %>
-                <div class="carousel-cell-title">
-                  <h1>Bangun & Renovasi</h1>
-                </div>
-              <% end %>
-            </div>
-            <div class="carousel-cell" title="Pagar & Kanopi" imgUrl="<%= image_path "fence.jpg"%>">
-              <%= link_to home_fence_and_canopies_path, class: "text-decoration-none text-white" do %>
-                <%= image_tag "fence.jpg", class: "carousel-img" %>
-                <div class="carousel-cell-title">
-                  <h1>Pagar & Kanopi</h1>
-                </div>
-              <% end %>
-            </div>
+            <% Carousel.all.each do |c| %>
+              <div class="carousel-cell" title="<%= c.name %>" imgUrl="<%= rails_blob_path c.image %>">
+                <%= link_to carousel_url_helper(c.name), class: "text-decoration-none text-white" do %>
+                  <%= image_tag c.image.representation(resize_to_limit: [500, 500]), class: "carousel-img" %>
+                  <div class="carousel-cell-title">
+                    <h1><%= c.name %></h1>
+                  </div>
+                <% end %>
+              </div>
+            <% end %>            
           </div>
         </div>
       </div>
