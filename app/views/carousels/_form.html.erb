@@ -21,8 +21,8 @@
           <%= form.select(
             :name,
             options_for_select(carousel.names, carousel.name),
-            { include_blank: "Pilih Nama" },
-            { class: "form-control" }
+            { include_blank: "" },
+            { class: "", "data-placeholder" => "Pilih nama" }
           )%>
         </div>
 
