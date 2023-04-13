@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  resources :banner_services
   resources :user_offers
   resources :banners
   constraints subdomain: "admin" do

@@ -1,0 +1,47 @@
+<!-- Page Heading -->
+<div class="card mb-2">
+  <div class="card-body">
+    <h1 class="h3 mb-2 text-primary"><b>Banner Service</b></h1>
+    <p>Menu ini digunakan untuk mengelola data banner service</p>
+  </div>
+</div>
+
+<div class="card shadow mb-4">
+  <div class="card-header py-3">
+
+  </div>
+
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-bordered" id="banner_service_table" width="100%" cellspacing="0">
+        <thead>
+          <tr>
+            <th>Nama</th>
+            <th>Gambar Banner Service</th>
+            <th style="width: 15%">Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @banner_services.each do |a| %>
+            <tr>
+              <td><%= a.name %></td>
+              <td> 
+                <% if a.image.representable? %>
+                  <%= image_tag a.image.representation(resize_to_limit: [250, 250]) %>
+                <% end %>
+              </td>
+              <td>
+                <%= link_to edit_banner_service_url(a), class: "btn btn-primary btn-sm" do %>
+                  <i class="fas fa-edit"></i> Edit
+                <% end %> 
+                <%= link_to banner_service_url(a), method: :delete, data: { confirm: "Are You Sure>" }, class: "btn btn-danger btn-sm" do  %>
+                  <i class="fas fa-trash"></i> Hapus
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

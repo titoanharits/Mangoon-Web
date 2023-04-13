@@ -1,0 +1,2 @@
+module BannerServicesHelper
+end

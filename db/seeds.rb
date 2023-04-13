@@ -12,6 +12,8 @@ InteriorAndLandscapeCategory.create([{ name: 'Interior'}, { name: 'Landscape'}])
 
 CanopyAndFenceCategory.create([{ name: 'Pagar'}, { name: 'Kanopi'}])
 
+BannerService.create([{ name: 'Desain Arsitektur' }, { name: 'Interior & Landscape' }, { name: 'Pagar & Kanopi' }, { name: 'Bangun & Renovasi' }, { name: 'Servis Tukang' }])
+
 ArchitectureDesignCategory.create([
   { name: 'Arsitektur' },
   { name: 'Struktural' },
