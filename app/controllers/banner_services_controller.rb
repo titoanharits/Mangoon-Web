@@ -14,7 +14,7 @@ class BannerServicesController < ApplicationController
 
     respond_to do |format|
       if @banner_service.save
-        format.html { redirect_to BannerServices_path, notice: "Data Banner Service berhasil ditambahkan." }
+        format.html { redirect_to banner_services_path, notice: "Data Banner Service berhasil ditambahkan." }
       else
         format.html { render :new, status: :unprocessable_entity }
       end
