@@ -14,7 +14,7 @@ class CarouselsController < ApplicationController
 
     respond_to do |format|
       if @carousel.save
-        format.html { redirect_to carousels_path, notice: "Data Banner berhasil ditambahkan." }
+        format.html { redirect_to carousels_path, notice: "Data carousel berhasil ditambahkan." }
       else
         format.html { render :new, status: :unprocessable_entity }
       end
@@ -25,6 +25,19 @@ class CarouselsController < ApplicationController
     @carousel = Carousel.find(params[:id])
   end
   
+  def update
+    @carousel = Carousel.find(params[:id])
+    respond_to do |format|
+      if @carousel.update(carousel_params)
+        format.html { redirect_to carousels_url, notice: "Data carousel berhasil diupdate." }
+        format.json { render :show, status: :ok, location: @carousel }
+      else
+        format.html { render :edit, status: :unprocessable_entity }
+        format.json { render json: @carousel.errors, status: :unprocessable_entity }
+      end
+    end
+  end
+
   def destroy
     @carousel = Carousel.find(params[:id])
     @carousel.destroy
