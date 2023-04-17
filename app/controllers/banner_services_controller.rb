@@ -24,6 +24,19 @@ class BannerServicesController < ApplicationController
   def edit
     @banner_service = BannerService.find(params[:id])
   end
+
+  def update
+    @banner_service = BannerService.find(params[:id])
+    respond_to do |format|
+      if @banner_service.update(banner_service_params)
+        format.html { redirect_to banner_services_url, notice: "Data banner service berhasil diupdate." }
+        format.json { render :show, status: :ok, location: @banner_service }
+      else
+        format.html { render :edit, status: :unprocessable_entity }
+        format.json { render json: @banner_service.errors, status: :unprocessable_entity }
+      end
+    end
+  end
   
   def destroy
     @banner_service = BannerService.find(params[:id])
