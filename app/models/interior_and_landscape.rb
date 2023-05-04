@@ -1,7 +1,7 @@
 class InteriorAndLandscape < ApplicationRecord
 	belongs_to :interior_and_landscape_category
   has_many_attached :images
-  has_one_attached :rab_image
+  has_many_attached :rab_image
 	validate :image_upload_filetype
 
 	validates :name, :description, :price, presence: true
