@@ -6,6 +6,7 @@ class InteriorAndLandscape < ApplicationRecord
 
 	validates :name, :description, :price, presence: true
 	validates :price, numericality: true
+	validates_length_of :description, :maximum => 700
 
 
 	def image_upload_filetype

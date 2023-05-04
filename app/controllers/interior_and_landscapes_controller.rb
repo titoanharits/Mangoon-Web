@@ -14,12 +14,12 @@ class InteriorAndLandscapesController < ApplicationController
   # GET /interior_and_landscapes/new
   def new
     @interior_and_landscape = InteriorAndLandscape.new
-    @interior_and_landscape_categories = InteriorAndLandscapeCategory.all
+    @interior_and_landscape_categories = InteriorAndLandscapeCategory.all.limit(2)
   end
 
   # GET /interior_and_landscapes/1/edit
   def edit
-    @interior_and_landscape_categories = InteriorAndLandscapeCategory.all
+    @interior_and_landscape_categories = InteriorAndLandscapeCategory.all.limit(2)
   end
 
   # POST /interior_and_landscapes or /interior_and_landscapes.json
@@ -29,10 +29,8 @@ class InteriorAndLandscapesController < ApplicationController
     respond_to do |format|
       if @interior_and_landscape.save
         format.html { redirect_to interior_and_landscapes_path, notice: "Data produk layanan Interior dan Desain berhasil ditambahkan." }
-        format.json { render :show, status: :created, location: @interior_and_landscape }
       else
-        format.html { render :new, status: :unprocessable_entity }
-        format.json { render json: @interior_and_landscape.errors, status: :unprocessable_entity }
+        render :new, status: :bad_request
       end
     end
   end

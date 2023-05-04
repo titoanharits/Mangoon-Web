@@ -5,6 +5,7 @@ class CanopyAndFence < ApplicationRecord
 
 	validates :name, :description, :price, presence: true
 	validates :price, numericality: true
+	validates_length_of :description, :maximum => 700
 
 	def self.fences
 		CanopyAndFence.joins(:canopy_and_fence_category).where(canopy_and_fence_category: {

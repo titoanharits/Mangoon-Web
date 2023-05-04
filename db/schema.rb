@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2023_04_17_052650) do
+ActiveRecord::Schema.define(version: 2023_05_03_035501) do
 
   create_table "active_storage_attachments", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "name", null: false
@@ -91,7 +91,7 @@ ActiveRecord::Schema.define(version: 2023_04_17_052650) do
 
   create_table "canopy_and_fences", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "name"
-    t.string "description"
+    t.text "description"
     t.string "whatsapp_messages"
     t.bigint "canopy_and_fence_category_id", null: false
     t.bigint "price"
@@ -167,7 +167,7 @@ ActiveRecord::Schema.define(version: 2023_04_17_052650) do
 
   create_table "interior_and_landscapes", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "name"
-    t.string "description"
+    t.text "description"
     t.string "whatsapp_messages"
     t.bigint "interior_and_landscape_category_id", null: false
     t.bigint "price"

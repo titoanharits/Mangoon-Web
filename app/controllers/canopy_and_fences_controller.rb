@@ -14,12 +14,12 @@ class CanopyAndFencesController < ApplicationController
   # GET /canopy_and_fences/new
   def new
     @canopy_and_fence = CanopyAndFence.new
-    @canopy_and_fence_categories = CanopyAndFenceCategory.all
+    @canopy_and_fence_categories = CanopyAndFenceCategory.all.limit(2)
   end
 
   # GET /canopy_and_fences/1/edit
   def edit
-    @canopy_and_fence_categories = CanopyAndFenceCategory.all
+    @canopy_and_fence_categories = CanopyAndFenceCategory.all.limit(2)
   end
 
   # POST /canopy_and_fences or /canopy_and_fences.json
