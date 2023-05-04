@@ -105,6 +105,7 @@ ActiveRecord::Schema.define(version: 2023_05_03_035501) do
     t.text "description"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.string "text"
   end
 
   create_table "house_development_categories", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|

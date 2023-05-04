@@ -1,5 +1,5 @@
 <div class="banner d-flex justify-content-center">
-  <%= image_tag "Bangun & Renovasi.jpg"%>
+  <%= image_tag(BannerService.find_by(name: "Banugn & Renovasi").image.representation(resize_to_limit: [1000, 1000])) if BannerService.find_by(name: "Banugn & Renovasi").present? %>
 
   <div class="container d-flex align-items-center">
     <div class="banner-text">
@@ -43,8 +43,8 @@
 <style>
   .banner {
     z-index: -1;
-    background-color: var(--color4);
-    min-height: 200px;
+    background-color: var(--color7);
+    height: 200px;
     width: 100%;
   }
 
@@ -53,7 +53,7 @@
     z-index: 0;
     width: 100%;
     object-fit: cover;
-    min-height: 200px;
+    height: 200px;
 
   }
 
