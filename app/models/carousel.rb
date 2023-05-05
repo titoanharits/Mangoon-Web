@@ -22,7 +22,7 @@ class Carousel < ApplicationRecord
       "Desain Arsitektur",
       "Interior & Landscape",
       "Service Tukang",
-      "Banugn & Renovasi",
+      "Bangun & Renovasi",
       "Pagar & Kanopi"
     ]
   end

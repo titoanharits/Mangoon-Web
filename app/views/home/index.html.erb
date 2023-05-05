@@ -7,6 +7,7 @@
     <div class="banner-text d-none d-md-inline-block">
       <h3 class="mangoon-text">MANGOON.ID</h3>
       <h1 class="static-text">Wujudkan</h1>
+      <br>
       <ul class="dynamic-text">
         <li class="item-text"><h1>Rumah</h1></li>
         <li class="item-text"><h1>Dapur</h1></li>
@@ -73,7 +74,8 @@
 
 <section class="content3">
   <div class="container d-flex justify-content-center">
-    <%= link_to "Dapatkan Penawaran", new_user_offer_path %>
+    <%#= link_to "Dapatkan Penawaran", new_user_offer_path %>
+    <%= link_to "Dapatkan Penawaran", whatsapp_path(phone: "85236222236", message: " "), target: "_blank" %>
   </div>
 </section>
 
