@@ -27,11 +27,11 @@
 
         <div>
           <div class="btn-container">
-            <% if @interior_and_landscape.rab_image.attached? %>
+            <% if @interior_and_landscape.rab_images.present? %>
               <button class="btn mr-3 btn-detail-rancangan" data-toggle="modal" data-target="#rab-image">
                 DETAIL RANCANGAN
               </button>
-              <%= render "home/interior_and_landscape/image_modal", image: @interior_and_landscape.rab_image, modal_id: "rab-image" %>
+              <%= render "home/interior_and_landscape/rab_modal", rab_images: @interior_and_landscape.rab_images, modal_id: "rab-image" %>
             <% end %>
 
             <%= link_to(whatsapp_path(phone: "85236222236", message: "#{@interior_and_landscape.try(:whatsapp_messages)}"), target: "_blank") do %>

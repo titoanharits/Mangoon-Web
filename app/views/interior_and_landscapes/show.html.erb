@@ -25,14 +25,13 @@
         </dd>
         <dt>Rancangan Biaya</dt>
         <dd>
-          <% if @interior_and_landscape.rab_image.representable? %>
-            <%= image_tag @interior_and_landscape.rab_image.representation(resize_to_limit: [250, 250]) %>
+          <% @interior_and_landscape.rab_images.each do |i| %>
+            <%= image_tag i.representation(resize_to_limit: [250, 250]) %>
           <% end %>
         </dd>
       </dl>
-
-
     </div>
+
     <div class="card-footer">
       <%= link_to interior_and_landscapes_path, class: "btn btn-danger" do %>
         <i class="fa fa-caret-left"></i> <span>Kembali</span>
