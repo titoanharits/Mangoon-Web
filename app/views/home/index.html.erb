@@ -125,9 +125,10 @@
 
   .banner-text .dynamic-text{
     list-style: none;
-    position: absolute;
+    /* position: absolute; */
+    height: 48px;
+    margin: 0 0 -10px 0;
     overflow: hidden;
-    height:50px;
     color: var(--headertext);
   }
 
@@ -141,19 +142,19 @@
 
   @keyframes move {
     0% {
-      top: -5px; 
+      top: 0px; 
     }
     20% {
-      top: -60px;
+      top: -54px;
     }
     40% {
-      top: -115px;
+      top: -109px;
     }
     60% {
-      top: -170px;
+      top: -164px;
     }
     80% {
-      top: -230px;
+      top: -219px;
     }
   }
 
@@ -171,12 +172,13 @@
   }
 
   .banner-text-mobile .static-text{
-    margin-right: -25px;
+    margin-right: -30px;
   }
 
   .banner-text-mobile .dynamic-text{
     list-style: none;
-    position: absolute;
+    /* position: absolute; */
+    margin: 0 0 -6px 0;
     overflow: hidden;
     height:30px;
     color: var(--navbar);
@@ -196,16 +198,16 @@
       top: 0px; 
     }
     20% {
-      top: -36px;
+      top: -35px;
     }
     40% {
       top: -74px;
     }
     60% {
-      top: -112px;
+      top: -110px;
     }
     80% {
-      top: -150px;
+      top: -148px;
     }
   }
 
