@@ -41,8 +41,8 @@ class CanopyAndFencesController < ApplicationController
   def update
     begin
       ActiveRecord::Base.transaction do
-        if @canopy_and_fence.update!(interior_and_landscape_params)
-          redirect_to interior_and_landscapes_path, notice: 'Data berhasil diperbarui.'
+        if @canopy_and_fence.update!(canopy_and_fence_params)
+          redirect_to canopy_and_fences_path, notice: 'Data berhasil diperbarui.'
         end
       end
     rescue => e
