@@ -56,29 +56,33 @@
     </div>
   </section>
 
-  <section class="mungkin d-none d-lg-block">
+  <section class="mungkin">
     <h3 class="mb-3">Mungkin kamu tertarik?</h3>
     <div class="card-container">
-      <% InteriorAndLandscape.where.not(id: @interior_and_landscape.id).each do |i| %>
-        <%= link_to(i, class: "text-decoration-none") do %>
-          <div class="card" style="width: 18rem; height: 25em;">
-            <%= image_tag i.images.first ? i.images.first.representation(resize_to_limit: [300, 300]) : 'no_photo.png', {class: "card-img-top"} %>
-            <div class="card-body">
-              <h5 class="card-title mb-1"><%= i.name %></h5>
-              <div class="card-text price mb-3">
-                <h4>
-                  <%= number_to_currency(i.price, locale: :id, unit: "Rp ", precision: 0, delimiter: ".") %>
-                </h4>
+      <div class="row">
+        <% InteriorAndLandscape.where.not(id: @interior_and_landscape.id).each do |i| %>
+          <div class="col-6 col-lg-3">
+            <%= link_to(i, class: "text-decoration-none") do %>
+              <div class="card my-4" style="height: 25em;">
+                <%= image_tag i.images.first ? i.images.first.representation(resize_to_limit: [300, 300]) : 'no_photo.png', {class: "card-img-top"} %>
+                <div class="card-body">
+                  <h5 class="card-title mb-1"><%= i.name %></h5>
+                  <div class="card-text price mb-3">
+                    <h4>
+                      <%= number_to_currency(i.price, locale: :id, unit: "Rp ", precision: 0, delimiter: ".") %>
+                    </h4>
+                  </div>
+                  <div class="card-text">
+                    <p class="text-wrap text-truncate" style="height: 85px;">
+                      <%= i.description %>
+                    </p>
+                  </div>
+                </div>
               </div>
-              <div class="card-text">
-                <p class="text-wrap text-truncate" style="height: 85px;">
-                  <%= i.description %>
-                </p>
-              </div>
-            </div>
+            <% end %>
           </div>
         <% end %>
-      <% end %>
+      </div>
     </div>
   </section>
 </div>
