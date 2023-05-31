@@ -63,7 +63,7 @@
         <% InteriorAndLandscape.where.not(id: @interior_and_landscape.id).each do |i| %>
           <div class="col-6 col-lg-3">
             <%= link_to(i, class: "text-decoration-none") do %>
-              <div class="card my-4" style="height: 25em;">
+              <div class="card my-4" style="height: 18em;">
                 <%= image_tag i.images.first ? i.images.first.representation(resize_to_limit: [300, 300]) : 'no_photo.png', {class: "card-img-top"} %>
                 <div class="card-body">
                   <h5 class="card-title mb-1"><%= i.name %></h5>
@@ -71,11 +71,6 @@
                     <h4>
                       <%= number_to_currency(i.price, locale: :id, unit: "Rp ", precision: 0, delimiter: ".") %>
                     </h4>
-                  </div>
-                  <div class="card-text">
-                    <p class="text-wrap text-truncate" style="height: 85px;">
-                      <%= i.description %>
-                    </p>
                   </div>
                 </div>
               </div>

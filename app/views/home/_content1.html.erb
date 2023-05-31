@@ -7,11 +7,11 @@
           <span id="menu_text"><%= Carousel.first&.text %></span>
         </div>
         <div class="col-1 d-none d-lg-flex"></div>
-        <div class="col-12 col-lg-7 d-flex flex-column justify-content-center">
+        <div class="col-12 col-lg-7 d-flex flex-column justify-content-center ">
           <div class="carousel">
             <% Carousel.all.each do |c| %>
               <div class="carousel-cell" title="<%= c.name %>" text="<%= c.text %>">
-                <%= link_to carousel_url_helper(c.name), class: "text-decoration-none text-white" do %>
+                <%= link_to carousel_url_helper(c.name), class: "text-decoration-none text-white " do %>
                   <%= image_tag c.image.representation(resize_to_limit: [600, 600]), class: "carousel-img" %>
                   <div class="carousel-cell-title">
                     <h1><%= c.name %></h1>
@@ -32,7 +32,7 @@
 <style>
   section.content1 {
     height: 760px;
-    background-color: var(--color1);
+    background-color: var(--color7);
   }
 
   section.content1>img {
@@ -53,6 +53,7 @@
     font-size: 3em;
     line-height: 1em;
     margin-bottom: 20px;
+    color: black;
   }
   
   .carousel-img {
@@ -63,12 +64,26 @@
     border-radius: 5px;
   }
 
+  .carousel-shadow {
+    
+  }
+
   .carousel-cell {
     position: absolute;
     margin: 0 10px;
     width: 100%;
     height: 400px;
-    border-radius: 5px;
+    border-radius: 25px;
+  box-shadow: -1px 27px 114px 7px rgba(81,81,81,0.66);
+-webkit-box-shadow: -1px 27px 114px 7px rgba(81,81,81,0.66);
+-moz-box-shadow: -1px 27px 114px 7px rgba(81,81,81,0.66);
+    
+  }
+
+  .carousel {
+    box-shadow: -1px 27px 45px 2px rgba(81,81,81,0.48);
+-webkit-box-shadow: -1px 27px 45px 2px rgba(81,81,81,0.48);
+-moz-box-shadow: -1px 27px 45px 2px rgba(81,81,81,0.48);
   }
 
   .carousel-cell-title {
