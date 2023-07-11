@@ -7,7 +7,7 @@ module CarouselsHelper
       home_interior_and_landscapes_path
     when "Service Tukang"
       home_servis_tukang_path
-    when "Banugn & Renovasi"
+    when "Bangun & Renovasi"
       home_development_and_repairments_path
     when "Pagar & Kanopi"
       home_fence_and_canopies_path
