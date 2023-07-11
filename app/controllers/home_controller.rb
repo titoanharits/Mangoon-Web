@@ -37,7 +37,7 @@ class HomeController < ApplicationController
   end
 
   def fence_and_canopies
-    @canopy_and_fence_categories = CanopyAndFenceCategory.all
+    @canopy_and_fence_categories = CanopyAndFenceCategory.all.limit(2)
     render :template => "home/fence_and_canopies/index"
   end
 
