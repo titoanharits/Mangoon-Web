@@ -1,0 +1,364 @@
+<!-- Slider main container -->
+<div class="swiper">
+  <!-- Additional required wrapper -->
+  <div class="swiper-wrapper">
+    <!-- Slides -->
+    <div class="swiper-slide bg-primary">Slide 1</div>
+    <div class="swiper-slide bg-dark">Slide 2</div>
+    <div class="swiper-slide bg-secondary">Slide 3</div>
+  </div>
+  <!-- If we need pagination -->
+  <div class="swiper-pagination"></div>
+
+  <!-- If we need navigation buttons -->
+  <div class="swiper-button-prev"></div>
+  <div class="swiper-button-next"></div>
+
+  <!-- If we need scrollbar -->
+  <div class="swiper-scrollbar"></div>
+</div>
+
+<style>
+  .swiper-slide {
+    height: calc(100vh - 70px);
+  }
+</style>
+
+<div class="banner d-flex">
+  <% if Banner.all.first.present? %>
+    <%= image_tag(Banner.all.first.image.representation(resize_to_limit: [1000, 1000]), alt: "...", id: 'header-banner')  %>
+  <% end %>
+
+  <div class="container d-flex align-items-center">
+    <div class="banner-text d-none d-md-inline-block">
+      <h3 class="mangoon-text">MANGOON.ID</h3>
+      <h1 class="static-text">Wujudkan</h1>
+      <ul class="dynamic-text">
+        <li class="item-text"><h1>Rumah</h1></li>
+        <li class="item-text"><h1>Dapur</h1></li>
+        <li class="item-text"><h1>Kamar</h1></li>
+        <li class="item-text"><h1>Taman</h1></li>
+        <li class="item-text"><h1>Ruang Keluarga</h1></li>
+      </ul>
+      <br>
+      <h1 class="static-text">Impian Kamu!</h1>
+      <!-- <h1>Alvin Bhakti <br> Mandiri</h1>
+      <p>Solusi hunian untuk gaya hidup anda </p>
+      <br> -->
+
+      <br>
+      <br>
+
+      <%#= link_to "Dapatkan Penawaran Terbaik", new_user_offer_path, class: "btn btn-primary btn-lg" %>
+    </div>
+
+    <div class="banner-text-mobile d-inline-block d-md-none">
+      <h3>MANGOON.ID</h3>
+      <h1 class="static-text">Wujudkan</h1>
+      <ul class="dynamic-text">
+        <li class="item-text"><h1>Rumah</h1></li>
+        <li class="item-text"><h1>Dapur</h1></li>
+        <li class="item-text"><h1>Kamar</h1></li>
+        <li class="item-text"><h1>Taman</h1></li>
+        <li class="item-text"><h1>Ruang Keluarga</h1></li>
+      </ul>
+      <br>
+      <h1 class="static-text">Impian Kamu!</h1>
+      <!-- <h1>Alvin Bhakti <br> Mandiri</h1>
+      <p>Solusi hunian untuk gaya hidup anda </p>
+      <br> -->
+
+      <br>
+      <br>
+
+      <%#= link_to "Dapatkan Penawaran Terbaik", new_user_offer_path, class: "btn btn-primary btn-lg" %>
+    </div>
+  </div>
+</div>
+
+<%= render "content1" %>
+<%#= render "content1_mobile" %>
+
+<!-- <section class="content2">
+  <div class="one">
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Similique eos laboriosam, eaque earum aliquam sint.</p>
+    <h3>Isi Kebutuhan</h3>
+    <h1>1.</h1>
+  </div>
+  <div class="two">
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Similique eos laboriosam, eaque earum aliquam sint.</p>
+    <h3>Tunggu Beberapa Saat</h3>
+    <h1>2.</h1>
+  </div>
+  <div class="three">
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Similique eos laboriosam, eaque earum aliquam sint.</p>
+    <h3>Tunggu Beberapa Saat</h3>
+    <h1>3.</h1>
+  </div>
+</section> -->
+
+<section class="content3">
+  <div class="container d-flex justify-content-center">
+    <%#= link_to "Dapatkan Penawaran", new_user_offer_path %>
+    <%= link_to "Dapatkan Penawaran", whatsapp_path(phone: "85236222236", message: " "), target: "_blank" %>
+  </div>
+</section>
+
+<style>
+  body {
+    background-color: var(--color6);
+  }
+
+  .navbar {
+    height: 70px;
+    transition: 0.5s;
+    padding: 0;
+  }
+
+  nav.navcolor{
+    background-color: var(--navbarbg);
+  }
+
+/* Banner css*/
+  .banner .container{
+    height: calc(100vh - 70px);
+    position: flex;
+
+  }
+
+  .banner-text, .banner-text-mobile {
+    color: #ffffff;
+  }
+
+  .mangoon-text{
+    font-family: 'MangoonFont';
+  }
+
+  .banner-text h1{
+    font-family: 'BannerFont';
+    font-size: 40px;
+  }
+
+  /* Scrolling Text */
+  .banner-text .dynamic-text,
+  .banner-text .static-text {
+    display: inline-block;
+  }
+
+  .banner-text .static-text{
+    margin-right: -25px;
+  }
+
+  .banner-text .dynamic-text{
+    list-style: none;
+    /* position: absolute; */
+    height: 48px;
+    margin: 0 0 -10px 0;
+    overflow: hidden;
+    color: var(--headertext);
+  }
+
+  .banner-text .item-text {
+    position: relative;
+    top: 0;
+    animation: move 8s infinite 2s;
+    opacity: 1;
+    transition: opacity 0.5s ease, transform 0.5s ease; 
+  }
+
+  @keyframes move {
+    0% {
+      top: 0px; 
+    }
+    20% {
+      top: -54px;
+    }
+    40% {
+      top: -109px;
+    }
+    60% {
+      top: -164px;
+    }
+    80% {
+      top: -219px;
+    }
+  }
+
+  /* mobile */
+
+  .banner-text-mobile h1{
+    font-family: 'BannerFont';
+    font-size: 25px;
+  }
+
+  /* Scrolling Text */
+  .banner-text-mobile .dynamic-text,
+  .banner-text-mobile .static-text {
+    display: inline-block;
+  }
+
+  .banner-text-mobile .static-text{
+    margin-right: -30px;
+  }
+
+  .banner-text-mobile .dynamic-text{
+    list-style: none;
+    /* position: absolute; */
+    margin: 0 0 -6px 0;
+    overflow: hidden;
+    height:30px;
+    color: var(--navbar);
+    font-size: 10px;
+  }
+
+  .banner-text-mobile .item-text {
+    position: relative;
+    top: 0;
+    animation: move-mobile 8s infinite 2s;
+    opacity: 1;
+    transition: opacity 0.5s ease, transform 0.5s ease; 
+  }
+
+  @keyframes move-mobile {
+    0% {
+      top: 0px; 
+    }
+    20% {
+      top: -35px;
+    }
+    40% {
+      top: -74px;
+    }
+    60% {
+      top: -110px;
+    }
+    80% {
+      top: -148px;
+    }
+  }
+
+  .card {
+    border-radius: 10px;
+  }
+
+  .banner {
+    min-height: calc(100vh - 70px);
+  }
+
+  .banner img {
+    object-fit: cover;
+    position: absolute;
+    top: -70px;
+    z-index: -1;
+    width: 100%;
+    height: calc(100vh + 70px);
+  }
+
+  .title {
+    margin-bottom: 2em;
+  }
+
+  /* end banner css*/
+
+
+  .btn-clear {
+    position: relative;
+    top: 5px;
+    transition: all 100ms ease;
+  }
+
+  .btn-clear:hover {
+    top: 0px;
+    color: #296cc7;
+  }
+
+  section.banner {
+    height: 900px;
+  }
+
+  .content2 {
+    /* width: 100%; */
+    height: 600px;
+    display: flex;
+    justify-content: center;
+    background: var(--color6);
+  }
+
+  .content2 > div {
+    padding: 2em;
+    display: flex;
+    flex-direction: column-reverse;
+    flex-grow: 1;
+  }
+
+  .content2 h1 {
+    font-size: 3em;
+    font-weight: 800;
+  }
+
+  .content2 h3 {
+    font-weight: 800;
+  }
+
+  .content2 .one {
+    background: #dac998;
+    color: #25190e;
+  }
+
+  .content2 .two {
+    background: #928152;
+    color: #edf3e5;
+  }
+
+  .content2 .three {
+    background: #514528;
+    color: #ddcaa2;
+  }
+
+  @media (max-width: 767px) {
+    .content2 {
+      display: flex;
+      flex-direction: column;
+      height: 800px;
+    }
+  }
+
+  .content3 {
+    background: #0f0a0b;
+    padding: 1em 0;
+    color: #edf3e5;
+    font-size: 2.5em;
+    font-weight: bold;
+  }
+  
+  .item-mobile {
+    color: #fff;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 150px;
+    transition: all 200ms ease;
+  }
+
+  .item-mobile:hover {
+    filter: brightness(150%);
+    cursor: pointer;
+  }
+
+  .item-mobile>div {
+    padding: 0 30px;
+  }
+  
+  .item-mobile>img {
+    position: absolute;
+    width: 100%;
+    height: 150px;
+    z-index: -1;
+    object-fit: cover;
+    filter: brightness(40%);
+  }
+</style>
+
+<script>
+  $('#header-banner').css({"filter": "blur(<%= Banner.first&.blur ? Banner.first.blur_percent : 0 %>px) brightness(<%= Banner.first&.darker ? Banner.first.darker_percent : 100 %>%)"});
+</script>
