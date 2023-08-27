@@ -14,9 +14,9 @@
  *= require_self
  */
 
- html {
-   font-size: 0.9rem !important
- }
+html {
+  font-size: 0.9rem !important
+}
 
 @import "./plugins/variables.scss";
 
@@ -70,12 +70,17 @@ $fa-font-path: '@fortawesome/fontawesome-free/webfonts';
 .cursor-pointer {
   cursor: pointer;
 }
+
 a:hover {
-  color: inherit; /* blue colors for links too */
-  text-decoration: inherit; /* no underline */
+  color: inherit;
+  /* blue colors for links too */
+  text-decoration: inherit;
+  /* no underline */
 }
 
 a {
-  color: inherit; /* blue colors for links too */
-  text-decoration: inherit; /* no underline */
+  color: inherit;
+  /* blue colors for links too */
+  text-decoration: inherit;
+  /* no underline */
 }

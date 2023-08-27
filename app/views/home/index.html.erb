@@ -1,338 +1,138 @@
-<div class="banner d-flex">
-  <% if Banner.all.first.present? %>
-    <%= image_tag(Banner.all.first.image.representation(resize_to_limit: [1000, 1000]), alt: "...", id: 'header-banner')  %>
-  <% end %>
+<!-- Slider main container -->
+<div class="swiper">
+  <!-- Additional required wrapper -->
+  <div class="swiper-wrapper">
+    <!-- Slides -->
+    <% Carousel.all.each do |c| %>
+      <div class="swiper-slide" style="background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('<%= url_for(c.image) %>')">
+        <div class="container">
+          <div class="content">
+            <%= link_to carousel_url_helper(c.name), class: "text-decoration-none text-right" do %>
+              <div class='title text-white'><%= c.name.upcase %></div>
+              <div class="sub-title text-white"><%= c.description %></div>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
 
-  <div class="container d-flex align-items-center">
-    <div class="banner-text d-none d-md-inline-block">
-      <h3 class="mangoon-text">Mangoon.id</h3>
-      <h1 class="static-text">Wujudkan</h1>
-      <ul class="dynamic-text">
-        <li class="item-text"><h1>Rumah</h1></li>
-        <li class="item-text"><h1>Dapur</h1></li>
-        <li class="item-text"><h1>Kamar</h1></li>
-        <li class="item-text"><h1>Taman</h1></li>
-        <li class="item-text"><h1>Ruang Keluarga</h1></li>
-      </ul>
-      <br>
-      <h1 class="static-text">Impian Kamu!</h1>
-      <!-- <h1>Alvin Bhakti <br> Mandiri</h1>
-      <p>Solusi hunian untuk gaya hidup anda </p>
-      <br> -->
-
-      <br>
-      <br>
-
-      <%#= link_to "Dapatkan Penawaran Terbaik", new_user_offer_path, class: "btn btn-primary btn-lg" %>
-    </div>
-
-    <div class="banner-text-mobile d-inline-block d-md-none">
-      <h5 class="mangoon-text">Mangoon.id</h3>
-      <h1 class="static-text">Wujudkan</h1>
-      <ul class="dynamic-text">
-        <li class="item-text"><h1>Rumah</h1></li>
-        <li class="item-text"><h1>Dapur</h1></li>
-        <li class="item-text"><h1>Kamar</h1></li>
-        <li class="item-text"><h1>Taman</h1></li>
-        <li class="item-text"><h1>Ruang Keluarga</h1></li>
-      </ul>
-      <br>
-      <h1 class="static-text">Impian Kamu!</h1>
-      <!-- <h1>Alvin Bhakti <br> Mandiri</h1>
-      <p>Solusi hunian untuk gaya hidup anda </p>
-      <br> -->
-
-      <br>
-      <br>
-
-      <%#= link_to "Dapatkan Penawaran Terbaik", new_user_offer_path, class: "btn btn-primary btn-lg" %>
+  <div class="swiper-nav text-white w-100">
+    <div class="container">
+      <div class="d-flex justify-content-end">
+        <div class="prev mx-3">
+          <i class="fas fa-long-arrow-alt-left"></i>
+        </div>
+        <div class="swiper-pagination"></div>
+        <div class="next mx-3">
+          <i class="fas fa-long-arrow-alt-right"></i>
+        </div>
+      </div>
     </div>
   </div>
+
+  <%# <div class="swiper-scrollbar"></div> %>
 </div>
 
-<%= render "content1" %>
-<%#= render "content1_mobile" %>
-
-<!-- <section class="content2">
-  <div class="one">
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Similique eos laboriosam, eaque earum aliquam sint.</p>
-    <h3>Isi Kebutuhan</h3>
-    <h1>1.</h1>
-  </div>
-  <div class="two">
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Similique eos laboriosam, eaque earum aliquam sint.</p>
-    <h3>Tunggu Beberapa Saat</h3>
-    <h1>2.</h1>
-  </div>
-  <div class="three">
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Similique eos laboriosam, eaque earum aliquam sint.</p>
-    <h3>Tunggu Beberapa Saat</h3>
-    <h1>3.</h1>
-  </div>
-</section> -->
-
-<section class="content3">
-  <div class="container d-flex justify-content-center">
-    <%#= link_to "Dapatkan Penawaran", new_user_offer_path %>
-    <%= link_to "Dapatkan Penawaran", whatsapp_path(phone: "85236222236", message: " "), target: "_blank" %>
-  </div>
-</section>
-
 <style>
-  body {
-    background-color: var(--color6);
+  .swiper-slide {
+    height: calc(100vh - 70px);
+    background-position: center;
+    background-size: cover;
   }
 
-  .navbar {
-    height: 70px;
-    transition: 0.5s;
-    padding: 0;
+  .container, .content {
+    height: 100%;
   }
 
-  nav.navcolor{
-    background-color: var(--navbarbg);
+  .content {
+    padding: 6em 0 6em 0;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
   }
 
-/* Banner css*/
-  .banner .container{
-    height: 400px;
-    position: flex;
-
+  .content a {
+    border-right: solid .7em var(--light);
+    padding-right: 1em;
+    opacity: 0;
+    transition: opacity 1s;
   }
 
-  .banner-text, .banner-text-mobile {
-    color: #ffffff;
-  }
-
-  .mangoon-text{
-    font-family: 'MangoonFont';
-  }
-
-  .banner-text h1{
-    font-family: 'BannerFont';
-    font-size: 40px;
-  }
-
-  /* Scrolling Text */
-  .banner-text .dynamic-text,
-  .banner-text .static-text {
-    display: inline-block;
-  }
-
-  .banner-text .static-text{
-    margin-right: -25px;
-  }
-
-  .banner-text .dynamic-text{
-    list-style: none;
-    /* position: absolute; */
-    height: 48px;
-    margin: 0 0 -10px 0;
-    overflow: hidden;
-    color: var(--headertext);
-  }
-
-  .banner-text .item-text {
-    position: relative;
-    top: 0;
-    animation: move 8s infinite 2s;
+  .content a.active-slide {
     opacity: 1;
-    transition: opacity 0.5s ease, transform 0.5s ease; 
-  }
-
-  @keyframes move {
-    0% {
-      top: 0px; 
-    }
-    20% {
-      top: -54px;
-    }
-    40% {
-      top: -109px;
-    }
-    60% {
-      top: -164px;
-    }
-    80% {
-      top: -219px;
-    }
-  }
-
-  /* mobile */
-
-  .banner-text-mobile h1{
-    font-family: 'BannerFont';
-    font-size: 25px;
-  }
-
-  /* Scrolling Text */
-  .banner-text-mobile .dynamic-text,
-  .banner-text-mobile .static-text {
-    display: inline-block;
-  }
-
-  .banner-text-mobile .static-text{
-    margin-right: -30px;
-  }
-
-  .banner-text-mobile .dynamic-text{
-    list-style: none;
-    /* position: absolute; */
-    margin: 0 0 -6px 0;
-    overflow: hidden;
-    height:30px;
-    color: var(--navbar);
-    font-size: 10px;
-  }
-
-  .banner-text-mobile .item-text {
-    position: relative;
-    top: 0;
-    animation: move-mobile 8s infinite 2s;
-    opacity: 1;
-    transition: opacity 0.5s ease, transform 0.5s ease; 
-  }
-
-  @keyframes move-mobile {
-    0% {
-      top: 0px; 
-    }
-    20% {
-      top: -35px;
-    }
-    40% {
-      top: -74px;
-    }
-    60% {
-      top: -110px;
-    }
-    80% {
-      top: -148px;
-    }
-  }
-
-  .card {
-    border-radius: 10px;
-  }
-
-  .banner {
-    min-height: 400px;
-  }
-
-  .banner img {
-    object-fit: cover;
-    position: absolute;
-    /* top: -70px; */
-    z-index: -1;
-    width: 100%;
-    height: calc(400px);
   }
 
   .title {
-    margin-bottom: 2em;
-  }
-
-  /* end banner css*/
-
-
-  .btn-clear {
-    position: relative;
-    top: 5px;
-    transition: all 100ms ease;
-  }
-
-  .btn-clear:hover {
-    top: 0px;
-    color: #296cc7;
-  }
-
-  section.banner {
-    height: 900px;
-  }
-
-  .content2 {
-    /* width: 100%; */
-    height: 600px;
-    display: flex;
-    justify-content: center;
-    background: var(--color6);
-  }
-
-  .content2 > div {
-    padding: 2em;
-    display: flex;
-    flex-direction: column-reverse;
-    flex-grow: 1;
-  }
-
-  .content2 h1 {
-    font-size: 3em;
-    font-weight: 800;
-  }
-
-  .content2 h3 {
-    font-weight: 800;
-  }
-
-  .content2 .one {
-    background: #dac998;
-    color: #25190e;
-  }
-
-  .content2 .two {
-    background: #928152;
-    color: #edf3e5;
-  }
-
-  .content2 .three {
-    background: #514528;
-    color: #ddcaa2;
-  }
-
-  @media (max-width: 767px) {
-    .content2 {
-      display: flex;
-      flex-direction: column;
-      height: 800px;
-    }
-  }
-
-  .content3 {
-    background: #0f0a0b;
-    padding: 1em 0;
-    color: #edf3e5;
-    font-size: 2.5em;
+    font-size: 1.5em;
     font-weight: bold;
   }
-  
-  .item-mobile {
-    color: #fff;
-    display: flex;
-    align-items: center;
-    width: 100%;
-    height: 150px;
-    transition: all 200ms ease;
-  }
 
-  .item-mobile:hover {
-    filter: brightness(150%);
-    cursor: pointer;
-  }
-
-  .item-mobile>div {
-    padding: 0 30px;
-  }
-  
-  .item-mobile>img {
+  .swiper-nav {
     position: absolute;
+    z-index: 100;
+    bottom: 3em;
+  }
+
+  .swiper-pagination-bullet {
     width: 100%;
-    height: 150px;
-    z-index: -1;
-    object-fit: cover;
-    filter: brightness(40%);
+  }
+
+  .swiper-pagination-bullet-active {
+    color: var(--primary);
+  }
+
+  .prev, .next {
+    font-size: 20px;
+  }
+
+  .pagination-dot {
+    font-size: 6px;
+    height: 100%;
+  }
+  
+  .swiper-scrollbar-drag {
+    background-color: var(--light);
+    filter: brightness(.7);
+  }
+  
+  /* Medium devices and above */
+  @media (min-width: 768px) {
+    .content {
+      justify-content: flex-end;
+      align-items: center;
+      font-size: 1.5em;
+    }
   }
 </style>
+<%#= javascript_pack_tag "home" %>
 
-<script>
-  $('#header-banner').css({"filter": "blur(<%= Banner.first&.blur ? Banner.first.blur_percent : 0 %>px) brightness(<%= Banner.first&.darker ? Banner.first.darker_percent : 100 %>%)"});
+<script type='module'>
+  // import Swiper JS
+  import Swiper from 'https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.mjs';
+
+  const swiper = new Swiper('.swiper', {
+    speed: 700,
+    navigation: {
+      nextEl: '.next',
+      prevEl: '.prev',
+    },
+    pagination: {
+      el: ".swiper-pagination",
+      clickable: false,
+      renderBullet: function (index, className) {
+        return `<span class="${className} mx-2" ><i class="fas fa-circle fa-xs pagination-dot"></i></span>`;
+      },
+    },
+    on: {
+      init: function() {
+        $(`.content a:first`).addClass('active-slide')
+      },
+      slideChange: function() {
+        $(`.content a`).removeClass('active-slide')
+        const e = $(`.content a:eq(${swiper.activeIndex})`)
+        e.addClass('active-slide')
+      }
+    }
+  })
 </script>

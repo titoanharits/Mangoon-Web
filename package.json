@@ -17,6 +17,7 @@
     "popper.js": "1.16",
     "select2": "^4.1.0-rc.0",
     "startbootstrap-sb-admin-2": "^4.1.4",
+    "swiper": "^10.1.0",
     "turbolinks": "^5.2.0",
     "webpack": "^4.46.0",
     "webpack-cli": "^3.3.12"
