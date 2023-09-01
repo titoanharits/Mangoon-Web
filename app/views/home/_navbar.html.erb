@@ -1,7 +1,8 @@
 <nav class="navbar navbar-expand-md navbar-dark sticky-top">
   <div class="container">
-    <a class="navbar-brand mx-3" href="<%= root_path %>">
+    <a class="logo-wrapper navbar-brand mx-3" href="<%= root_path %>">
       <%= image_tag "mangoon_logo.png", class: "logo" %>
+      <%= image_tag "mangoon.png", class: "logo2" %>
     </a>
     <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
@@ -18,8 +19,19 @@
 </nav>
 
 <style>
+  .logo-wrapper {
+    display: flex;
+    align-items: center;
+    column-gap: .5em;
+  }
+
   .logo {
     width: 40px;
+  }
+
+  .logo2 {
+    width: 6em;
+    height: 100%;
   }
 
   .navbar .navbar-nav .nav-link:hover {
