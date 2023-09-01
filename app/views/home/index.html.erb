@@ -4,13 +4,13 @@
   <div class="swiper-wrapper">
     <!-- Slides -->
     <% Carousel.all.each do |c| %>
-      <div class="swiper-slide" style="background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('<%= url_for(c.image) %>')">
+      <div data-url="<%= carousel_url_helper(c.name) %>" class="swiper-slide" style="background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('<%= url_for(c.image) %>')">
         <div class="container">
           <div class="content">
-            <%= link_to carousel_url_helper(c.name), class: "text-decoration-none text-right" do %>
+            <div class="title-wrapper text-decoration-none text-right">
               <div class='title text-white'><%= c.name.upcase %></div>
-              <div class="sub-title text-white"><%= c.description %></div>
-            <% end %>
+              <div class="text-white font-weight-light"><%= c.text %></div>
+            </div>
           </div>
         </div>
       </div>
@@ -39,6 +39,7 @@
     height: calc(100vh - 70px);
     background-position: center;
     background-size: cover;
+    cursor: pointer;
   }
 
   .container, .content {
@@ -52,14 +53,14 @@
     align-items: flex-end;
   }
 
-  .content a {
+  .title-wrapper {
     border-right: solid .7em var(--light);
     padding-right: 1em;
     opacity: 0;
     transition: opacity 1s;
   }
 
-  .content a.active-slide {
+  .title-wrapper.active-slide {
     opacity: 1;
   }
 
@@ -105,34 +106,39 @@
     }
   }
 </style>
-<%#= javascript_pack_tag "home" %>
+<%= javascript_pack_tag "home" %>
 
 <script type='module'>
   // import Swiper JS
-  import Swiper from 'https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.mjs';
+  // import Swiper from 'https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.mjs';
 
-  const swiper = new Swiper('.swiper', {
-    speed: 700,
-    navigation: {
-      nextEl: '.next',
-      prevEl: '.prev',
-    },
-    pagination: {
-      el: ".swiper-pagination",
-      clickable: false,
-      renderBullet: function (index, className) {
-        return `<span class="${className} mx-2" ><i class="fas fa-circle fa-xs pagination-dot"></i></span>`;
-      },
-    },
-    on: {
-      init: function() {
-        $(`.content a:first`).addClass('active-slide')
-      },
-      slideChange: function() {
-        $(`.content a`).removeClass('active-slide')
-        const e = $(`.content a:eq(${swiper.activeIndex})`)
-        e.addClass('active-slide')
-      }
-    }
-  })
+  // const swiper = new Swiper('.swiper', {
+  //   speed: 700,
+  //   navigation: {
+  //     nextEl: '.next',
+  //     prevEl: '.prev',
+  //   },
+  //   mousewheel: true,
+  //   pagination: {
+  //     el: ".swiper-pagination",
+  //     clickable: false,
+  //     renderBullet: function (index, className) {
+  //       return `<span class="${className} mx-2" ><i class="fas fa-circle fa-xs pagination-dot"></i></span>`;
+  //     },
+  //   },
+  //   on: {
+  //     init: function() {
+  //       $(`.title-wrapper:first`).addClass('active-slide')
+  //     },
+  //     slideChange: function() {
+  //       $(`.title-wrapper`).removeClass('active-slide')
+  //       const e = $(`.title-wrapper:eq(${swiper.activeIndex})`)
+  //       e.addClass('active-slide')
+  //     }
+  //   }
+  // })
+
+  // $('.swiper-slide').on('click', e => {
+  //   window.location.href = e.currentTarget.dataset.url
+  // })
 </script>
