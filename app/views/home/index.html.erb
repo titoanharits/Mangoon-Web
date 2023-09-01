@@ -35,8 +35,20 @@
 </div>
 
 <style>
+  html,
+  body {
+    padding: 0;
+    margin: 0;
+    height: 100vh; /* fallback for Js load */
+    height: 100%;
+  }
+
+  .swiper {
+    height: calc(100% - 70px);
+  }
+
   .swiper-slide {
-    height: calc(100vh - 70px);
+    /* height: calc(100vh - 70px); */
     background-position: center;
     background-size: cover;
     cursor: pointer;
