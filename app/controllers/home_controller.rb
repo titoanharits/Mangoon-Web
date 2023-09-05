@@ -17,7 +17,7 @@ class HomeController < ApplicationController
   end
 
   def interior_and_landscapes
-    @interior_and_landscape_categories = InteriorAndLandscapeCategory.all
+    @interior_and_landscape_categories = InteriorAndLandscapeCategory.all.limit(2)
     render :template => "home/interior_and_landscape/index"
   end
 
