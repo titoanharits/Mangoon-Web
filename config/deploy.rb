@@ -8,7 +8,7 @@ set :rbenv_type, :user
 set :rbenv_ruby, '3.1.2'
 
 set :nvm_type, :user # or :system, depends on your nvm setup
-set :nvm_node, 'v16.19.1'
+set :nvm_node, 'v16.20.2'
 set :nvm_map_bins, %w{node npm yarn rake}
 
 set :branch, "master"
@@ -17,7 +17,7 @@ set :branch, "master"
 # ask :branch, `git rev-parse --abbrev-ref HEAD`.chomp
 
 # Default deploy_to directory is /var/www/my_app_name
-set :deploy_to, "/var/www/mangoon-web"
+set :deploy_to, "/home/deploy/#{fetch :application}"
 
 # Default value for :format is :airbrussh.
 # set :format, :airbrussh
