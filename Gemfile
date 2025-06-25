@@ -49,7 +49,7 @@ group :development do
   gem 'capistrano-passenger'
   gem 'capistrano-rails', '~> 1.6', require: false
   gem 'capistrano-rails-db'
-  gem 'capistrano-rbenv', '~> 2.2'
+  gem 'capistrano-rvm'
 end
 
 group :test do

@@ -4,8 +4,11 @@ lock "~> 3.17.1"
 set :application, "mangoon-web"
 set :repo_url, "git@gitlab.com:titoanharits/mangoon-web.git"
 
-set :rbenv_type, :user
-set :rbenv_ruby, '3.1.2'
+# set :rbenv_type, :user
+# set :rbenv_ruby, '3.1.2'
+# RVM config
+set :rvm_type, :user
+set :rvm_ruby_version, '3.1.2'
 
 set :nvm_type, :user # or :system, depends on your nvm setup
 set :nvm_node, 'v16.20.2'
@@ -30,7 +33,7 @@ set :deploy_to, "/home/deploy/#{fetch :application}"
 # set :pty, true
 
 # Default value for :linked_files is []
-# append :linked_files, "config/database.yml", 'config/master.key'
+append :linked_files, "config/master.key"
 
 # Default value for linked_dirs is []
 # append :linked_dirs, "log", "tmp/pids", "tmp/cache", "tmp/sockets", "tmp/webpacker", "public/system", "vendor", "storage"
