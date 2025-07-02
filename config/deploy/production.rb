@@ -36,6 +36,9 @@ server "168.231.103.146", user: "deploy", roles: %w{app db web}
 
 # Custom SSH Options
 # ==================
+set :ssh_options, {
+  verify_host_key: :never
+}
 # You may pass any option but keep in mind that net/ssh understands a
 # limited set of options, consult the Net::SSH documentation.
 # http://net-ssh.github.io/net-ssh/classes/Net/SSH.html#method-c-start
